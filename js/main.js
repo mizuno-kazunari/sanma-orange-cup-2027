@@ -29,7 +29,7 @@
     });
   });
 
-  var sections = ["top", "about", "entry", "format", "rules", "teams", "results"]
+  var sections = ["top", "about", "format", "rules", "teams", "results"]
     .map(function (id) { return document.getElementById(id); })
     .filter(Boolean);
 
