@@ -600,7 +600,8 @@ body.is-open .letter-wrap { display: block; animation: letterIn 1s cubic-bezier(
   display: grid;
   place-items: center;
   color: var(--gold-deep);
-  font-family: var(--font-en);
+  font-family: var(--font-mincho);
+  font-variant-numeric: lining-nums tabular-nums;
   font-weight: 600;
   font-size: 1.25rem;
   line-height: 1;
