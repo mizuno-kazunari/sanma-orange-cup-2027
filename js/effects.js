@@ -18,7 +18,7 @@
   };
 
   var TOTAL = 13;
-  var KICKOFF = "2027-04-09T21:00:00+09:00";
+  var KICKOFF = "2027-04-09T00:00:00+09:00";
   var current = 1;
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var poyonObserver = null;

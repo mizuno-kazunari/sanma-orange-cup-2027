@@ -78,11 +78,10 @@
 
   // Countdowns: kickoff (開幕) + next-match
   var EVENT_PAUSED = false;
-  var EVENT_END_ISO = "2027-04-11T23:59:59+09:00";
+  var EVENT_END_ISO = "2027-04-17T23:59:59+09:00";
   var MATCH_DAYS = [
-    { ymd: "2027-04-09", startIso: "2027-04-09T21:00:00+09:00", sub: "2027年4月9日（金）21:00 開始予定（仮・Asia/Tokyo）" },
-    { ymd: "2027-04-10", startIso: "2027-04-10T21:00:00+09:00", sub: "2027年4月10日（土）21:00 開始予定（仮・Asia/Tokyo）" },
-    { ymd: "2027-04-11", startIso: "2027-04-11T21:00:00+09:00", sub: "2027年4月11日（日）21:00 開始予定（仮・Asia/Tokyo）" }
+    { ymd: "2027-04-09", startIso: "2027-04-09T00:00:00+09:00", sub: "予選開始：2027年4月9日（金）0:00（Asia/Tokyo）" },
+    { ymd: "2027-04-17", startIso: "2027-04-17T20:00:00+09:00", sub: "決勝開始：2027年4月17日（土）20:00予定（Asia/Tokyo）" }
   ];
 
   var countdownRoots = Array.prototype.slice.call(
@@ -153,7 +152,7 @@
     }
 
     function tickKickoff(root, now) {
-      var targetIso = root.getAttribute("data-target") || "2027-04-09T21:00:00+09:00";
+      var targetIso = root.getAttribute("data-target") || "2027-04-09T00:00:00+09:00";
       var target = new Date(targetIso).getTime();
       var end = new Date(EVENT_END_ISO).getTime();
       if (now >= end) {
