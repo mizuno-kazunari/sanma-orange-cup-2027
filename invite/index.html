@@ -253,14 +253,14 @@
       } catch (e) { name = ""; }
       name = name.replace(/[\u0000-\u001F\u007F]/g, "").trim().slice(0, 40);
 
-      var toText = name ? name + " さんへ" : FALLBACK;
+      var toText = name ? name + " 様" : FALLBACK;
       document.querySelectorAll("[data-to]").forEach(function (el) {
         el.textContent = toText; // textContent なのでHTMLとして解釈されない
       });
       document.querySelectorAll("[data-with]").forEach(function (el) {
-        el.textContent = name ? name + "さん" : "みなさま";
+        el.textContent = name ? name + "様" : "みなさま";
       });
-      if (name) document.title = name + " さんへ｜三麻オレンジ杯 リーダーご招待状";
+      if (name) document.title = name + " 様｜三麻オレンジ杯 リーダーご招待状";
 
       /* ---- ボタン ---- */
       function isUrl(u) { return /^https?:\/\//i.test(u || ""); }

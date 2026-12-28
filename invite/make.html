@@ -77,7 +77,7 @@
     <section class="panel">
       <label class="lbl" for="name">リーダーさんのお名前</label>
       <input type="text" id="name" placeholder="例：テスト太郎" autocomplete="off" maxlength="40">
-      <p class="hint">「さん」は自動で付くので、名前だけ入力してください。空欄のときは「リーダー候補のみなさまへ」になります。</p>
+      <p class="hint">「様」は自動で付くので、名前だけ入力してください。空欄のときは「リーダー候補のみなさまへ」になります。</p>
       <p class="preview">招待ページの宛名：<strong id="toPreview">リーダー候補のみなさまへ</strong></p>
     </section>
 
@@ -127,20 +127,21 @@
       function build() {
         var name = nameEl.value.replace(/[\u0000-\u001F\u007F]/g, "").trim();
         var url = name ? INVITE_BASE_URL + "?to=" + encodeURIComponent(name) : INVITE_BASE_URL;
-        var call = name ? name + "さん" : "リーダー候補のみなさま";
+        var callFormal = name ? name + "様" : "リーダー候補のみなさま";
+        var callCasual = name ? name + "さん" : "リーダー候補のみなさま";
 
         urlEl.value = url;
-        toPreview.textContent = name ? name + " さんへ" : "リーダー候補のみなさまへ";
+        toPreview.textContent = name ? name + " 様" : "リーダー候補のみなさまへ";
         openLink.href = name ? "./?to=" + encodeURIComponent(name) : "./";
 
         dm1El.value =
-          call + "、いつもありがとうございます！水野かずなりです🍊\n\n" +
+          callFormal + "、いつもありがとうございます！水野かずなりです🍊\n\n" +
           "4月に開催する麻雀大会『三麻オレンジ杯』のリーダーご招待状をお届けします✉️\n" +
           "よろしければ、こちらのお手紙を開いてみてください✨\n" +
           url;
 
         dm2El.value =
-          call + "お疲れさまです！かずなりです🍊\n" +
+          callCasual + "お疲れさまです！かずなりです🍊\n" +
           "4月の麻雀大会『三麻オレンジ杯』の特別ご招待状が届きました✉️✨\n" +
           "ぜひこちらから開いてみてください🙌\n" +
           url;
