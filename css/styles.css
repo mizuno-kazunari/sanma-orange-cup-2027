@@ -1840,15 +1840,19 @@ main,
   white-space: nowrap;
 }
 .hero__logo-plate {
-  background: #fff;
-  border-radius: 50%;
-  padding: 0.6rem;
-  box-shadow: 0 12px 30px rgba(255, 122, 26, 0.18);
-  max-width: 240px;
+  background: transparent;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
+  max-width: min(90vw, 440px);
 }
 .hero__logo {
-  max-width: 220px;
-  border-radius: 50%;
+  max-width: min(86vw, 420px);
+  max-height: 260px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 0;
 }
 .hero__dates {
   font-family: var(--font-gothic);
