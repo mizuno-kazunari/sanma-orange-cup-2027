@@ -5,7 +5,9 @@
 
 このリポジトリはプレビュー公開用です。本番用リポジトリはまだ作成していません。
 
+本番URL: https://mizuno-kazunari.github.io/sanma-orange-cup-2027/
 プレビューURL: https://mizuno-kazunari.github.io/sanma-orange-cup-2027-preview/
+招待状（本番）: https://mizuno-kazunari.github.io/sanma-orange-cup-2027/invite/
 
 ## ロゴの差し替え
 
