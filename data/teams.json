@@ -1,5 +1,5 @@
 {
-  "_note": "出場チームのデータ。teams に1チームずつ追加すると、HPの「チーム紹介」にカードが増えます。no はチーム番号（カード左上と詳細ページに「TEAM 01」のように表示。サンプルは 0 → TEAM 00）。no がない場合は並び順で 01 から付けます。nameEn はチーム名の下に出す英語表記です（旧項目 sub があれば代わりに使います）。members の nameEn はメンバー名の右に出す英語表記です。role が「リーダー」（または leader: true）のメンバーには金色の王冠の LEADER マークが付きます。画像は images/teams/ や images/staff/ などに置き、パスを書きます。空欄ならプレースホルダー表示になります。id はチーム詳細ページ（team.html?id=...）で使う重複しない英数字のIDです。description（チーム紹介文）と members の profile（メンバー紹介文）は任意で、書いた場合だけ詳細ページに表示されます。 members の comment はメンバーの「ひとこと」で、詳細ページのメンバー欄の右側（スマホでは下）に表示されます。",
+  "_note": "出場チームのデータ。teams に1チームずつ追加すると、HPの「チーム紹介」にカードが増えます。no はチーム番号（カード左上と詳細ページに「TEAM 01」のように表示。サンプルは 0 → TEAM 00）。no がない場合は並び順で 01 から付けます。nameEn はチーム名の下に出す英語表記です（旧項目 sub があれば代わりに使います）。members の nameEn はメンバー名の右に出す英語表記です。role が「リーダー」（または leader: true）のメンバーには金色の王冠の LEADER マークが付きます。画像は images/teams/ や images/staff/ などに置き、パスを書きます。空欄ならプレースホルダー表示になります。id はチーム詳細ページ（team.html?id=...）で使う重複しない英数字のIDです。description（チーム紹介文）と members の profile（メンバー紹介文）は任意で、書いた場合だけ詳細ページに表示されます。 members の comment はメンバーの「ひとこと」で、詳細ページのメンバー欄の右側（スマホでは下）に表示されます。 members の sanmaRank は雀魂の三麻最高段位で、名前の下に表示されます（空なら非表示）。",
   "sample": true,
   "teams": [
     {
@@ -13,6 +13,7 @@
           "role": "リーダー",
           "name": "水野かずなり",
           "nameEn": "Kazunari Mizuno",
+          "sanmaRank": "雀豪★1（サンプル）",
           "image": "images/staff/kazunari.png",
           "links": {
             "x": "https://x.com/mizunokazunari",

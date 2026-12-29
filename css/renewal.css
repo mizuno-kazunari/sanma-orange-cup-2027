@@ -837,3 +837,8 @@ a.team-card:focus-visible { outline: 3px solid var(--c-accent); outline-offset: 
   .td-member__comment { grid-column: auto; align-self: center; }
   .td-member__comment::before { content: ""; position: absolute; left: -7px; top: 50%; width: 12px; height: 12px; background: #fff; border-left: 1px solid #F3DDC4; border-bottom: 1px solid #F3DDC4; transform: translateY(-50%) rotate(45deg); }
 }
+
+/* 三麻最高段位（名前の下） */
+.member__rank { margin: 0.15rem 0 0; display: flex; align-items: center; flex-wrap: wrap; gap: 0.4rem; font-family: var(--font-round); font-weight: 800; font-size: 0.82rem; color: var(--c-ink); line-height: 1.5; }
+.member__rank-label { display: inline-block; padding: 0 0.5em; border-radius: 4px; border: 1px solid #E3C88E; background: linear-gradient(180deg, #FFF9EA, #F8EBCB); color: #8A6526; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.06em; }
+.td-member .member__rank { font-size: 0.92rem; margin-top: 0.25rem; }

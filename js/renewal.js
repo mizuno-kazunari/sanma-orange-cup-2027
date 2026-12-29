@@ -273,6 +273,7 @@
         '<div class="member__info">' +
         roleHtml(m) +
         '<p class="member__name"><span class="member__name-ja">' + escapeHtml(m.name) + "</span>" + nameEnHtml(m) + "</p>" +
+        (m.sanmaRank ? '<p class="member__rank"><span class="member__rank-label">三麻最高段位</span>' + escapeHtml(m.sanmaRank) + "</p>" : "") +
         "</div></li>"
       );
     }).join("");
