@@ -200,14 +200,14 @@
     }).join("");
 
     root.innerHTML =
-      '<article class="td-hero">' +
-      '<div class="td-hero__logo">' + imageOrPlaceholder(team.logo, team.name ? team.name + " チームロゴ" : "", "team") + "</div>" +
+      '<article class="td-hero td-hero--merged">' +
       '<div class="td-hero__titles">' +
       '<p class="td-hero__en">' + escapeHtml(teamNoLabel(team, i)) + "</p>" +
       '<h1 class="td-hero__name" id="td-name">' + escapeHtml(team.name) + "</h1>" +
       (teamNameEn(team) ? '<p class="td-hero__sub" lang="en">' + escapeHtml(teamNameEn(team)) + "</p>" : "") +
-      "</div></article>" +
-      (team.description ? '<section class="td-block" aria-labelledby="td-desc-heading"><header class="td-block__head"><p class="td-block__en">ABOUT TEAM</p><h2 id="td-desc-heading">チーム紹介</h2></header><p class="td-desc">' + nl2br(team.description) + "</p></section>" : "") +
+      "</div>" +
+      (team.description ? '<p class="td-desc td-hero__desc">' + nl2br(team.description) + "</p>" : "") +
+      "</article>" +
       '<section class="td-block" aria-labelledby="td-members-heading"><header class="td-block__head"><p class="td-block__en">MEMBERS</p><h2 id="td-members-heading">メンバー</h2></header>' +
       '<ul class="td-members">' + members + "</ul></section>" +
       renderResults(results, team, id);

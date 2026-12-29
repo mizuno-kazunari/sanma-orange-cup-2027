@@ -281,7 +281,6 @@
       '<a class="team-card" href="team.html?id=' + encodeURIComponent(id) + '"' + (clone ? ' tabindex="-1"' : "") + ">" +
       '<span class="team-card__badge">' + escapeHtml(badge) + "</span>" +
       '<div class="team-card__head">' +
-      '<div class="team-card__logo">' + imageOrPlaceholder(team.logo, team.name ? team.name + " チームロゴ" : "", "team") + "</div>" +
       '<div class="team-card__titles">' +
       '<h3 class="team-card__name">' + escapeHtml(team.name) + "</h3>" +
       (nameEn ? '<p class="team-card__sub" lang="en">' + escapeHtml(nameEn) + "</p>" : "") +
