@@ -192,7 +192,9 @@
         '<p class="td-member__name"><span class="member__name-ja">' + escapeHtml(m.name) + "</span>" + nameEnHtml(m) + "</p>" +
         (m.profile ? '<p class="td-member__profile">' + nl2br(m.profile) + "</p>" : "") +
         snsLinks(m.links) +
-        "</div></li>"
+        "</div>" +
+        (m.comment ? '<div class="td-member__comment"><span class="td-member__comment-label">ひとこと</span><p>' + nl2br(m.comment) + "</p></div>" : "") +
+        "</li>"
       );
     }).join("");
 

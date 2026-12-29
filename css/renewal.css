@@ -827,3 +827,13 @@ a.team-card:focus-visible { outline: 3px solid var(--c-accent); outline-offset: 
 .tiebreak-note { margin: 0.9rem 0 0; padding-top: 0.7rem; border-top: 1px dashed var(--c-border); font-size: 0.78rem; line-height: 1.7; color: var(--c-ink-soft); }
 .tiebreak-note__label { display: inline-block; margin-right: 0.5em; padding: 0 0.5em; border-radius: 4px; background: var(--c-accent-soft); color: var(--c-accent-deep); font-family: var(--font-en); font-weight: 600; font-size: 0.66rem; letter-spacing: 0.12em; vertical-align: 1px; }
 .tiebreak-note .nw { display: inline-block; white-space: nowrap; }
+
+/* メンバーのひとこと（詳細ページ） */
+.td-member__comment { grid-column: 1 / -1; position: relative; padding: 0.7rem 0.9rem; border-radius: 12px; background: #fff; border: 1px solid #F3DDC4; }
+.td-member__comment p { margin: 0.2rem 0 0; font-size: 0.92rem; line-height: 1.8; color: var(--c-ink); }
+.td-member__comment-label { display: inline-block; font-family: var(--font-round); font-weight: 800; font-size: 0.7rem; letter-spacing: 0.1em; color: var(--c-accent-deep); }
+@media (min-width: 700px) {
+  .td-member:has(.td-member__comment) { grid-template-columns: 104px minmax(0, 1fr) minmax(0, 1fr); }
+  .td-member__comment { grid-column: auto; align-self: center; }
+  .td-member__comment::before { content: ""; position: absolute; left: -7px; top: 50%; width: 12px; height: 12px; background: #fff; border-left: 1px solid #F3DDC4; border-bottom: 1px solid #F3DDC4; transform: translateY(-50%) rotate(45deg); }
+}
