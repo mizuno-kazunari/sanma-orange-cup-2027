@@ -842,3 +842,12 @@ a.team-card:focus-visible { outline: 3px solid var(--c-accent); outline-offset: 
 .member__rank { margin: 0.15rem 0 0; display: flex; align-items: center; flex-wrap: wrap; gap: 0.4rem; font-family: var(--font-round); font-weight: 800; font-size: 0.82rem; color: var(--c-ink); line-height: 1.5; }
 .member__rank-label { display: inline-block; padding: 0 0.5em; border-radius: 4px; border: 1px solid #E3C88E; background: linear-gradient(180deg, #FFF9EA, #F8EBCB); color: #8A6526; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.06em; }
 .td-member .member__rank { font-size: 0.92rem; margin-top: 0.25rem; }
+
+/* ひとことを大きく */
+.td-member__comment { padding: 1rem 1.2rem; min-height: 5.5rem; display: flex; align-items: center; }
+.td-member__comment p { font-size: 1rem; line-height: 1.9; }
+@media (min-width: 700px) {
+  .td-member:has(.td-member__comment) { grid-template-columns: 104px minmax(0, auto) minmax(0, 1fr); column-gap: 1.6rem; }
+  .td-member__comment { align-self: stretch; min-height: 104px; padding: 1.1rem 1.5rem; }
+  .td-member__comment p { font-size: 1.05rem; }
+}

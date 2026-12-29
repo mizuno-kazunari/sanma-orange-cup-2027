@@ -190,7 +190,7 @@
         '<div class="td-member__body">' +
         roleHtml(m) +
         '<p class="td-member__name"><span class="member__name-ja">' + escapeHtml(m.name) + "</span>" + nameEnHtml(m) + "</p>" +
-        (m.sanmaRank ? '<p class="member__rank"><span class="member__rank-label">三麻最高段位</span>' + escapeHtml(m.sanmaRank) + "</p>" : "") +
+        (m.sanmaRank ? '<p class="member__rank">' + escapeHtml(m.sanmaRank) + "</p>" : "") +
         (m.profile ? '<p class="td-member__profile">' + nl2br(m.profile) + "</p>" : "") +
         snsLinks(m.links) +
         "</div>" +
