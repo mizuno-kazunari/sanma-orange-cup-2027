@@ -205,28 +205,85 @@
     return id || "team-" + String(i + 1).padStart(2, "0");
   }
 
-  function teamCardHtml(team, i, sample, clone) {
+  // チーム番号: no があればそれを使い、なければ並び順（1始まり）。2桁表示（0 → 00）
+  function teamNoLabel(team, i) {
+    var raw = team && team.no != null ? String(team.no).trim() : "";
+    var n = raw !== "" && /^\d+$/.test(raw) ? parseInt(raw, 10) : null;
+    if (n == null) {
+      if (raw !== "") return "TEAM " + raw;
+      n = i + 1;
+    }
+    return "TEAM " + String(n).padStart(2, "0");
+  }
+
+  // 英語表記: nameEn を優先し、旧項目 sub があれば代わりに使う
+  function teamNameEn(team) {
+    var en = team && team.nameEn != null ? String(team.nameEn).trim() : "";
+    if (!en && team && team.sub != null) en = String(team.sub).trim();
+    return en;
+  }
+
+  var CROWN_SVG = '<svg class="leader-mark__crown" viewBox="0 0 24 18" aria-hidden="true" focusable="false">' +
+    '<path d="M2.2 14.2 1.2 4.6l5.6 3.9L12 1.8l5.2 6.7 5.6-3.9-1 9.6z" fill="url(#leaderGold)" stroke="#8A5A12" stroke-width="0.7" stroke-linejoin="round"/>' +
+    '<rect x="2.2" y="14.6" width="19.6" height="2.4" rx="0.8" fill="url(#leaderGold)" stroke="#8A5A12" stroke-width="0.6"/>' +
+    '<circle cx="1.4" cy="3.9" r="1.2" fill="#F6D98A" stroke="#8A5A12" stroke-width="0.5"/>' +
+    '<circle cx="12" cy="1.6" r="1.3" fill="#F6D98A" stroke="#8A5A12" stroke-width="0.5"/>' +
+    '<circle cx="22.6" cy="3.9" r="1.2" fill="#F6D98A" stroke="#8A5A12" stroke-width="0.5"/>' +
+    '<circle cx="12" cy="10.4" r="1.3" fill="#FFF6DC" stroke="#8A5A12" stroke-width="0.5"/>' +
+    "</svg>";
+  var crownDefsDone = false;
+  function ensureCrownDefs() {
+    if (crownDefsDone || document.getElementById("leaderGold")) { crownDefsDone = true; return; }
+    var d = document.createElement("div");
+    d.setAttribute("aria-hidden", "true");
+    d.style.cssText = "position:absolute;width:0;height:0;overflow:hidden";
+    d.innerHTML = '<svg width="0" height="0"><defs><linearGradient id="leaderGold" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0" stop-color="#FBE7A8"/><stop offset="0.45" stop-color="#E3B54A"/><stop offset="1" stop-color="#B8862B"/>' +
+      "</linearGradient></defs></svg>";
+    document.body.appendChild(d);
+    crownDefsDone = true;
+  }
+
+  function isLeader(m) {
+    return !!m && (m.leader === true || m.role === "リーダー");
+  }
+
+  function roleHtml(m) {
+    if (isLeader(m)) {
+      ensureCrownDefs();
+      return '<span class="leader-mark" title="リーダー"><span class="sr-only">リーダー</span>' + CROWN_SVG + '<span class="leader-mark__text" aria-hidden="true">LEADER</span></span>';
+    }
+    return m.role ? '<span class="member__role">' + escapeHtml(m.role) + "</span>" : "";
+  }
+
+  function nameEnHtml(m) {
+    var en = m && m.nameEn != null ? String(m.nameEn).trim() : "";
+    return en ? '<span class="member__name-en" lang="en">' + escapeHtml(en) + "</span>" : "";
+  }
+
+  function teamCardHtml(team, i, clone) {
     var id = teamIdOf(team, i);
-    var badge = sample ? "SAMPLE" : "TEAM";
+    var badge = teamNoLabel(team, i);
+    var nameEn = teamNameEn(team);
     var members = (team.members || []).map(function (m) {
-      var leader = m.role === "リーダー";
+      var leader = isLeader(m);
       return (
         '<li class="member' + (leader ? " member--leader" : "") + '">' +
         '<div class="member__photo">' + imageOrPlaceholder(m.image, clone ? "" : m.name, "person") + "</div>" +
         '<div class="member__info">' +
-        (m.role ? '<span class="member__role">' + escapeHtml(m.role) + "</span>" : "") +
-        '<p class="member__name">' + escapeHtml(m.name) + "</p>" +
+        roleHtml(m) +
+        '<p class="member__name"><span class="member__name-ja">' + escapeHtml(m.name) + "</span>" + nameEnHtml(m) + "</p>" +
         "</div></li>"
       );
     }).join("");
     return (
       '<a class="team-card" href="team.html?id=' + encodeURIComponent(id) + '"' + (clone ? ' tabindex="-1"' : "") + ">" +
-      '<span class="team-card__badge' + (sample ? " team-card__badge--sample" : "") + '">' + badge + "</span>" +
+      '<span class="team-card__badge">' + escapeHtml(badge) + "</span>" +
       '<div class="team-card__head">' +
       '<div class="team-card__logo">' + imageOrPlaceholder(team.logo, team.name ? team.name + " チームロゴ" : "", "team") + "</div>" +
       '<div class="team-card__titles">' +
       '<h3 class="team-card__name">' + escapeHtml(team.name) + "</h3>" +
-      (team.sub ? '<p class="team-card__sub">' + escapeHtml(team.sub) + "</p>" : "") +
+      (nameEn ? '<p class="team-card__sub" lang="en">' + escapeHtml(nameEn) + "</p>" : "") +
       "</div></div>" +
       '<ul class="members">' + members + "</ul>" +
       '<span class="team-card__more">チーム詳細を見る</span>' +
@@ -242,8 +299,6 @@
     if (!root) return;
     teamsData = data;
     var teams = (data && data.teams) || [];
-    var banner = document.querySelector("[data-teams-sample]");
-    if (banner) banner.hidden = !(data && data.sample);
     if (marquee) { marquee.destroy(); marquee = null; }
     if (!teams.length) {
       root.className = "teams teams--fit";
@@ -265,7 +320,7 @@
     root.className = "teams";
     root.removeAttribute("aria-label");
 
-    var cards = teams.map(function (t, i) { return teamCardHtml(t, i, sample, false); }).join("");
+    var cards = teams.map(function (t, i) { return teamCardHtml(t, i, false); }).join("");
     // まず1列に並べて、表示領域に収まるかを測る
     root.innerHTML = '<div class="teams__group" data-teams-group>' + cards + "</div>";
     var group = root.querySelector("[data-teams-group]");
@@ -290,7 +345,7 @@
     var setHtml = cards;
     var guard = 0;
     while (group.getBoundingClientRect().width < window.innerWidth + 40 && guard < 20) {
-      group.insertAdjacentHTML("beforeend", teams.map(function (t, i) { return teamCardHtml(t, i, sample, true); }).join(""));
+      group.insertAdjacentHTML("beforeend", teams.map(function (t, i) { return teamCardHtml(t, i, true); }).join(""));
       guard++;
     }
     var clone = group.cloneNode(true);

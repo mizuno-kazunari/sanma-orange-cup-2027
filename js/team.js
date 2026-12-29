@@ -1,5 +1,5 @@
 /* 三麻オレンジ杯 — チーム詳細ページ（team.html?id=<チームid>）
- * - data/teams.json から該当チームを表示（チーム名・サブ・ロゴ・紹介文・メンバー）
+ * - data/teams.json から該当チームを表示（チーム番号・チーム名・英語表記・ロゴ・紹介文・メンバー）
  * - data/results.json に成績があれば表示、なければ「開幕後に更新」
  */
 (function () {
@@ -59,6 +59,50 @@
   function teamIdOf(team, i) {
     var id = team && team.id != null ? String(team.id).trim() : "";
     return id || "team-" + String(i + 1).padStart(2, "0");
+  }
+
+  function teamNoLabel(team, i) {
+    var raw = team && team.no != null ? String(team.no).trim() : "";
+    var n = raw !== "" && /^\d+$/.test(raw) ? parseInt(raw, 10) : null;
+    if (n == null) {
+      if (raw !== "") return "TEAM " + raw;
+      n = i + 1;
+    }
+    return "TEAM " + String(n).padStart(2, "0");
+  }
+
+  function teamNameEn(team) {
+    var en = team && team.nameEn != null ? String(team.nameEn).trim() : "";
+    if (!en && team && team.sub != null) en = String(team.sub).trim();
+    return en;
+  }
+
+  var CROWN_SVG = '<svg class="leader-mark__crown" viewBox="0 0 24 18" aria-hidden="true" focusable="false">' +
+    '<defs><linearGradient id="leaderGold" x1="0" y1="0" x2="0" y2="1">' +
+    '<stop offset="0" stop-color="#FBE7A8"/><stop offset="0.45" stop-color="#E3B54A"/><stop offset="1" stop-color="#B8862B"/>' +
+    "</linearGradient></defs>" +
+    '<path d="M2.2 14.2 1.2 4.6l5.6 3.9L12 1.8l5.2 6.7 5.6-3.9-1 9.6z" fill="url(#leaderGold)" stroke="#8A5A12" stroke-width="0.7" stroke-linejoin="round"/>' +
+    '<rect x="2.2" y="14.6" width="19.6" height="2.4" rx="0.8" fill="url(#leaderGold)" stroke="#8A5A12" stroke-width="0.6"/>' +
+    '<circle cx="1.4" cy="3.9" r="1.2" fill="#F6D98A" stroke="#8A5A12" stroke-width="0.5"/>' +
+    '<circle cx="12" cy="1.6" r="1.3" fill="#F6D98A" stroke="#8A5A12" stroke-width="0.5"/>' +
+    '<circle cx="22.6" cy="3.9" r="1.2" fill="#F6D98A" stroke="#8A5A12" stroke-width="0.5"/>' +
+    '<circle cx="12" cy="10.4" r="1.3" fill="#FFF6DC" stroke="#8A5A12" stroke-width="0.5"/>' +
+    "</svg>";
+
+  function isLeader(m) {
+    return !!m && (m.leader === true || m.role === "リーダー");
+  }
+
+  function roleHtml(m) {
+    if (isLeader(m)) {
+      return '<span class="leader-mark" title="リーダー"><span class="sr-only">リーダー</span>' + CROWN_SVG + '<span class="leader-mark__text" aria-hidden="true">LEADER</span></span>';
+    }
+    return m.role ? '<span class="member__role">' + escapeHtml(m.role) + "</span>" : "";
+  }
+
+  function nameEnHtml(m) {
+    var en = m && m.nameEn != null ? String(m.nameEn).trim() : "";
+    return en ? '<span class="member__name-en" lang="en">' + escapeHtml(en) + "</span>" : "";
   }
 
   function formatScore(score) {
@@ -135,17 +179,17 @@
     return html + "</section>";
   }
 
-  function renderTeam(team, i, sample, results) {
+  function renderTeam(team, i, results) {
     var id = teamIdOf(team, i);
     document.title = (team.name || "チーム詳細") + "｜三麻オレンジ杯";
     var members = (team.members || []).map(function (m) {
-      var leader = m.role === "リーダー";
+      var leader = isLeader(m);
       return (
         '<li class="td-member' + (leader ? " td-member--leader" : "") + '">' +
         '<div class="td-member__photo">' + imageOrPlaceholder(m.image, m.name, "person") + "</div>" +
         '<div class="td-member__body">' +
-        (m.role ? '<span class="member__role">' + escapeHtml(m.role) + "</span>" : "") +
-        '<p class="td-member__name">' + escapeHtml(m.name) + "</p>" +
+        roleHtml(m) +
+        '<p class="td-member__name"><span class="member__name-ja">' + escapeHtml(m.name) + "</span>" + nameEnHtml(m) + "</p>" +
         (m.profile ? '<p class="td-member__profile">' + nl2br(m.profile) + "</p>" : "") +
         snsLinks(m.links) +
         "</div></li>"
@@ -153,13 +197,12 @@
     }).join("");
 
     root.innerHTML =
-      (sample ? '<p class="sample-banner">※現在はサンプル表示です（チーム名・メンバーは仮のものです）</p>' : "") +
       '<article class="td-hero">' +
       '<div class="td-hero__logo">' + imageOrPlaceholder(team.logo, team.name ? team.name + " チームロゴ" : "", "team") + "</div>" +
       '<div class="td-hero__titles">' +
-      '<p class="td-hero__en">TEAM</p>' +
+      '<p class="td-hero__en">' + escapeHtml(teamNoLabel(team, i)) + "</p>" +
       '<h1 class="td-hero__name" id="td-name">' + escapeHtml(team.name) + "</h1>" +
-      (team.sub ? '<p class="td-hero__sub">' + escapeHtml(team.sub) + "</p>" : "") +
+      (teamNameEn(team) ? '<p class="td-hero__sub" lang="en">' + escapeHtml(teamNameEn(team)) + "</p>" : "") +
       "</div></article>" +
       (team.description ? '<section class="td-block" aria-labelledby="td-desc-heading"><header class="td-block__head"><p class="td-block__en">ABOUT TEAM</p><h2 id="td-desc-heading">チーム紹介</h2></header><p class="td-desc">' + nl2br(team.description) + "</p></section>" : "") +
       '<section class="td-block" aria-labelledby="td-members-heading"><header class="td-block__head"><p class="td-block__en">MEMBERS</p><h2 id="td-members-heading">メンバー</h2></header>' +
@@ -182,7 +225,7 @@
       if (wanted && teamIdOf(teams[i], i) === wanted) { index = i; break; }
     }
     if (index < 0) { showNotFound(); return; }
-    renderTeam(teams[index], index, !!(data && data.sample), results);
+    renderTeam(teams[index], index, results);
   }).catch(function () {
     showNotFound();
   });

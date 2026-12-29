@@ -1,17 +1,19 @@
 {
-  "_note": "出場チームのデータ。teams に1チームずつ追加すると、HPの「チーム紹介」にカードが増えます。sample: true のあいだは「サンプル表示」の案内が出ます。正式なチームを載せたら false にしてください。画像は images/teams/ などに置き、パスを書きます。空欄ならプレースホルダー表示になります。id はチーム詳細ページ（team.html?id=...）で使う重複しない英数字のIDです。description（チーム紹介文）と members の profile（メンバー紹介文）は任意で、書いた場合だけ詳細ページに表示されます。",
+  "_note": "出場チームのデータ。teams に1チームずつ追加すると、HPの「チーム紹介」にカードが増えます。no はチーム番号（カード左上と詳細ページに「TEAM 01」のように表示。サンプルは 0 → TEAM 00）。no がない場合は並び順で 01 から付けます。nameEn はチーム名の下に出す英語表記です（旧項目 sub があれば代わりに使います）。members の nameEn はメンバー名の右に出す英語表記です。role が「リーダー」（または leader: true）のメンバーには金色の王冠の LEADER マークが付きます。画像は images/teams/ や images/staff/ などに置き、パスを書きます。空欄ならプレースホルダー表示になります。id はチーム詳細ページ（team.html?id=...）で使う重複しない英数字のIDです。description（チーム紹介文）と members の profile（メンバー紹介文）は任意で、書いた場合だけ詳細ページに表示されます。",
   "sample": true,
   "teams": [
     {
       "id": "sample-01",
+      "no": 0,
       "name": "チーム（仮）",
-      "sub": "SAMPLE TEAM",
+      "nameEn": "TEAM SAMPLE",
       "logo": "",
       "members": [
         {
           "role": "リーダー",
           "name": "水野かずなり",
-          "image": "",
+          "nameEn": "Kazunari Mizuno",
+          "image": "images/staff/kazunari.png",
           "links": {
             "x": "https://x.com/mizunokazunari",
             "youtube": "https://www.youtube.com/@OrangeGlasses",
@@ -22,12 +24,14 @@
         {
           "role": "メンバー",
           "name": "メンバー（仮）",
+          "nameEn": "Member",
           "image": "",
           "links": {}
         },
         {
           "role": "メンバー",
           "name": "メンバー（仮）",
+          "nameEn": "Member",
           "image": "",
           "links": {}
         }

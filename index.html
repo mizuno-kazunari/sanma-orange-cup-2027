@@ -22,7 +22,7 @@
   <header class="hdr" id="site-header">
     <div class="hdr__inner">
       <a class="hdr__brand" href="#top" data-nav aria-label="三麻オレンジ杯 トップへ">
-        <span class="hdr__brand-mark" aria-hidden="true"></span>
+        <img class="hdr__logo" src="images/logo.png" alt="" width="1600" height="1200" decoding="async">
         <span class="hdr__brand-text">
           <span class="hdr__brand-ja">三麻オレンジ杯</span>
           <span class="hdr__brand-en">SANMA ORANGE CUP</span>
@@ -32,11 +32,10 @@
         <ul>
           <li><a href="#about" data-nav><span class="ja">大会について</span><span class="en">ABOUT</span></a></li>
           <li><a href="#prize" data-nav><span class="ja">賞品</span><span class="en">PRIZE</span></a></li>
-          <li><a href="#howto" data-nav><span class="ja">参加方法</span><span class="en">ENTRY</span></a></li>
+          <li><a href="#rules" data-nav><span class="ja">大会ルール</span><span class="en">RULES</span></a></li>
           <li><a href="#schedule" data-nav><span class="ja">スケジュール</span><span class="en">SCHEDULE</span></a></li>
           <li><a href="#results" data-nav><span class="ja">大会結果</span><span class="en">RESULTS</span></a></li>
           <li><a href="#teams" data-nav><span class="ja">チーム紹介</span><span class="en">TEAMS</span></a></li>
-          <li><a href="#rules" data-nav><span class="ja">大会ルール</span><span class="en">RULES</span></a></li>
           <li><a href="#staff" data-nav><span class="ja">実況・運営</span><span class="en">STAFF</span></a></li>
         </ul>
       </nav>
@@ -52,11 +51,10 @@
         <li><a href="#top" data-nav><span class="en">TOP</span><span class="ja">トップ</span></a></li>
         <li><a href="#about" data-nav><span class="en">ABOUT</span><span class="ja">大会について</span></a></li>
         <li><a href="#prize" data-nav><span class="en">PRIZE</span><span class="ja">賞品</span></a></li>
-        <li><a href="#howto" data-nav><span class="en">ENTRY</span><span class="ja">参加方法</span></a></li>
+        <li><a href="#rules" data-nav><span class="en">RULES</span><span class="ja">大会ルール</span></a></li>
         <li><a href="#schedule" data-nav><span class="en">SCHEDULE</span><span class="ja">スケジュール</span></a></li>
         <li><a href="#results" data-nav><span class="en">RESULTS</span><span class="ja">大会結果</span></a></li>
         <li><a href="#teams" data-nav><span class="en">TEAMS</span><span class="ja">チーム紹介</span></a></li>
-        <li><a href="#rules" data-nav><span class="en">RULES</span><span class="ja">大会ルール</span></a></li>
         <li><a href="#staff" data-nav><span class="en">STAFF</span><span class="ja">実況・運営</span></a></li>
       </ul>
     </nav>
@@ -215,31 +213,87 @@
       </div>
     </section>
 
-    <!-- ===== 4. HOW TO JOIN ===== -->
-    <section class="section" id="howto" aria-labelledby="howto-heading">
-      <div class="shell">
+    <!-- ===== 4. RULES ===== -->
+    <section class="section" id="rules" aria-labelledby="rules-heading">
+      <div class="shell shell--narrow">
         <header class="sect-head">
-          <p class="sect-head__en">HOW TO JOIN</p>
-          <h2 id="howto-heading">参加方法</h2>
+          <p class="sect-head__en">RULES</p>
+          <h2 id="rules-heading">大会ルール</h2>
         </header>
+        <p class="sect-lead">2026雀魂双聖戦の競技ルールを基準としています。予選・決勝ともに<strong>チーム3名の合計スコア</strong>で順位を決定します。</p>
 
-        <div class="howto card">
-          <p class="howto__badge">リーダー招待制</p>
-          <p class="howto__lead">本大会は<strong>リーダー招待制</strong>です。招待を受けたリーダーが、メンバー2名を誘ってチームを組みます。</p>
-          <ul class="howto__points">
-            <li>
-              <span class="howto__icon" aria-hidden="true">3</span>
-              <div><strong>1チーム3名</strong><span>リーダー1名＋メンバー2名</span></div>
-            </li>
-            <li>
-              <span class="howto__icon" aria-hidden="true">▶</span>
-              <div><strong>配信者が対象</strong><span>リーダー・メンバーともに配信活動をされている方が対象です</span></div>
-            </li>
-            <li>
-              <span class="howto__icon" aria-hidden="true">招</span>
-              <div><strong>リーダー招待制</strong><span>リーダーへの招待により参加チームが決まります</span></div>
-            </li>
+        <div class="rule-block card">
+          <h3 class="rule-block__title"><span class="rule-block__label">COMMON</span>共通設定</h3>
+          <dl class="spec">
+            <div><dt>会場</dt><dd>雀魂アプリ内（大会IDは<span class="badge-temp">調整中</span>）</dd></div>
+            <div><dt>形式</dt><dd>1卓3人（三人麻雀）</dd></div>
+            <div><dt>長考時間</dt><dd>5+20秒</dd></div>
+            <div><dt>持ち点・返し点</dt><dd>35,000点持ち・40,000点返し</dd></div>
+            <div><dt>ウマ</dt><dd>+15 / 0 / −15</dd></div>
+            <div><dt>赤ドラ</dt><dd>2枚</dd></div>
+            <div><dt>卓内同点</dt><dd>起家優先</dd></div>
+            <div><dt>席順・親決め</dt><dd>ゲーム側で決定</dd></div>
+          </dl>
+        </div>
+
+        <div class="rule-tabs" data-tabs>
+          <div class="rule-tabs__list" role="tablist" aria-label="予選・決勝のルール切り替え">
+            <button class="rule-tabs__tab" type="button" role="tab" id="tab-qual" aria-controls="panel-qual" aria-selected="true">予選<span>三人東風戦</span></button>
+            <button class="rule-tabs__tab" type="button" role="tab" id="tab-final" aria-controls="panel-final" aria-selected="false" tabindex="-1">決勝<span>三人南・半荘戦</span></button>
+          </div>
+          <div class="rule-tabs__panel card" role="tabpanel" id="panel-qual" aria-labelledby="tab-qual" tabindex="0">
+            <p class="rule-tabs__when">2027年4月9日（金）0:00 〜 11日（日）23:59</p>
+            <ul class="check-list">
+              <li>期間内の<strong>自動マッチング</strong>で対局します</li>
+              <li>期間中は<strong>何回でも対局可能</strong>です</li>
+              <li>各自の「<strong>連続5戦のベストスコア</strong>」を採用します</li>
+              <li>チーム3名の合計スコア<strong>上位3チーム</strong>が決勝進出です</li>
+              <li>トビ終了<strong>あり</strong></li>
+              <li>オーラス親トップ時は<strong>自動あがりやめ・テンパイやめ</strong></li>
+            </ul>
+          </div>
+          <div class="rule-tabs__panel card" role="tabpanel" id="panel-final" aria-labelledby="tab-final" tabindex="0">
+            <p class="rule-tabs__when">2027年4月17日（土）20:00 開始予定</p>
+            <ul class="check-list">
+              <li>予選上位3チームによる<strong>総当たり3戦</strong>です</li>
+              <li><strong>1人1戦ずつ、全員必ず1回出場</strong>します</li>
+              <li>チーム3名の合計スコアで<strong>優勝を決定</strong>します</li>
+              <li>トビ終了<strong>なし</strong></li>
+              <li>オーラス親トップ時の<strong>あがりやめ・テンパイやめなし</strong></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="rule-block card">
+          <h3 class="rule-block__title"><span class="rule-block__label">TIE BREAK</span>チーム同点時の優先順位<span class="rule-block__note">予選・決勝共通</span></h3>
+          <ol class="rank-list">
+            <li><span>1</span>1位獲得回数が多いチーム</li>
+            <li><span>2</span>個人最高スコアが高いチーム</li>
+          </ol>
+        </div>
+
+        <div class="rule-block card">
+          <h3 class="rule-block__title"><span class="rule-block__label">STREAMING</span>配信について</h3>
+          <ul class="check-list">
+            <li>対局の配信は<strong>推奨</strong>しています（必須ではありません）</li>
+            <li><strong>予選</strong>：配信の遅延は<strong>不要</strong>です</li>
+            <li><strong>決勝</strong>：配信に<strong>5分（300秒）以上の遅延設定が必須</strong>です</li>
+            <li><strong>かずなり公式配信</strong>：イチナナ（17LIVE）・YouTubeの同時配信を予定しています</li>
           </ul>
+        </div>
+
+        <div class="rule-block card rule-block--notice">
+          <h3 class="rule-block__title"><span class="rule-block__label">NOTICE</span>注意事項</h3>
+          <p class="rule-block__lead">本大会は、楽しく戦うことを最優先としています。視聴者の皆さま・参加者の皆さまには、この目的を妨げる以下の行為をご遠慮ください。</p>
+          <ul class="ng-list">
+            <li>他者の打牌への批判</li>
+            <li>煽り行為</li>
+            <li>参加者・視聴者への誹謗中傷（配信コメント・SNSを問わず）</li>
+            <li>談合・八百長・通し（サイン）などの不正行為</li>
+            <li>対局中に他者から助言を受ける行為、他家の配信を見ながら打つ行為（ゴースティング）</li>
+            <li>その他、運営が不適切と判断する行為</li>
+          </ul>
+          <p class="rule-block__lead">違反があった場合は、運営の判断により注意などの対応を行うことがあります。</p>
         </div>
       </div>
     </section>
@@ -381,7 +435,6 @@
           <h2 id="teams-heading">チーム紹介</h2>
         </header>
         <p class="sect-lead">出場チームは、確定しだいこちらでご紹介します。</p>
-        <p class="sample-banner" data-teams-sample hidden>※現在はサンプル表示です（チーム名・メンバーは仮のものです）</p>
         <div class="teams-slider" data-teams-slider>
           <div class="teams" data-teams>
             <noscript><p class="sect-lead">チーム紹介の表示にはJavaScriptが必要です。</p></noscript>
@@ -390,93 +443,8 @@
       </div>
     </section>
 
-    <!-- ===== 8. RULES ===== -->
-    <section class="section" id="rules" aria-labelledby="rules-heading">
-      <div class="shell shell--narrow">
-        <header class="sect-head">
-          <p class="sect-head__en">RULES</p>
-          <h2 id="rules-heading">大会ルール</h2>
-        </header>
-        <p class="sect-lead">2026雀魂双聖戦の競技ルールを基準としています。予選・決勝ともに<strong>チーム3名の合計スコア</strong>で順位を決定します。</p>
-
-        <div class="rule-block card">
-          <h3 class="rule-block__title"><span class="rule-block__label">COMMON</span>共通設定</h3>
-          <dl class="spec">
-            <div><dt>会場</dt><dd>雀魂アプリ内（大会IDは<span class="badge-temp">調整中</span>）</dd></div>
-            <div><dt>形式</dt><dd>1卓3人（三人麻雀）</dd></div>
-            <div><dt>長考時間</dt><dd>5+20秒</dd></div>
-            <div><dt>持ち点・返し点</dt><dd>35,000点持ち・40,000点返し</dd></div>
-            <div><dt>ウマ</dt><dd>+15 / 0 / −15</dd></div>
-            <div><dt>赤ドラ</dt><dd>2枚</dd></div>
-            <div><dt>卓内同点</dt><dd>起家優先</dd></div>
-            <div><dt>席順・親決め</dt><dd>ゲーム側で決定</dd></div>
-          </dl>
-        </div>
-
-        <div class="rule-tabs" data-tabs>
-          <div class="rule-tabs__list" role="tablist" aria-label="予選・決勝のルール切り替え">
-            <button class="rule-tabs__tab" type="button" role="tab" id="tab-qual" aria-controls="panel-qual" aria-selected="true">予選<span>三人東風戦</span></button>
-            <button class="rule-tabs__tab" type="button" role="tab" id="tab-final" aria-controls="panel-final" aria-selected="false" tabindex="-1">決勝<span>三人南・半荘戦</span></button>
-          </div>
-          <div class="rule-tabs__panel card" role="tabpanel" id="panel-qual" aria-labelledby="tab-qual" tabindex="0">
-            <p class="rule-tabs__when">2027年4月9日（金）0:00 〜 11日（日）23:59</p>
-            <ul class="check-list">
-              <li>期間内の<strong>自動マッチング</strong>で対局します</li>
-              <li>期間中は<strong>何回でも対局可能</strong>です</li>
-              <li>各自の「<strong>連続5戦のベストスコア</strong>」を採用します</li>
-              <li>チーム3名の合計スコア<strong>上位3チーム</strong>が決勝進出です</li>
-              <li>トビ終了<strong>あり</strong></li>
-              <li>オーラス親トップ時は<strong>自動あがりやめ・テンパイやめ</strong></li>
-            </ul>
-          </div>
-          <div class="rule-tabs__panel card" role="tabpanel" id="panel-final" aria-labelledby="tab-final" tabindex="0">
-            <p class="rule-tabs__when">2027年4月17日（土）20:00 開始予定</p>
-            <ul class="check-list">
-              <li>予選上位3チームによる<strong>総当たり3戦</strong>です</li>
-              <li><strong>1人1戦ずつ、全員必ず1回出場</strong>します</li>
-              <li>チーム3名の合計スコアで<strong>優勝を決定</strong>します</li>
-              <li>トビ終了<strong>なし</strong></li>
-              <li>オーラス親トップ時の<strong>あがりやめ・テンパイやめなし</strong></li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="rule-block card">
-          <h3 class="rule-block__title"><span class="rule-block__label">TIE BREAK</span>チーム同点時の優先順位<span class="rule-block__note">予選・決勝共通</span></h3>
-          <ol class="rank-list">
-            <li><span>1</span>1位獲得回数が多いチーム</li>
-            <li><span>2</span>個人最高スコアが高いチーム</li>
-          </ol>
-        </div>
-
-        <div class="rule-block card">
-          <h3 class="rule-block__title"><span class="rule-block__label">STREAMING</span>配信について</h3>
-          <ul class="check-list">
-            <li>対局の配信は<strong>推奨</strong>しています（必須ではありません）</li>
-            <li><strong>予選</strong>：配信の遅延は<strong>不要</strong>です</li>
-            <li><strong>決勝</strong>：配信に<strong>5分（300秒）以上の遅延設定が必須</strong>です</li>
-            <li><strong>かずなり公式配信</strong>：イチナナ（17LIVE）・YouTubeの同時配信を予定しています</li>
-          </ul>
-        </div>
-
-        <div class="rule-block card rule-block--notice">
-          <h3 class="rule-block__title"><span class="rule-block__label">NOTICE</span>注意事項</h3>
-          <p class="rule-block__lead">本大会は、楽しく戦うことを最優先としています。視聴者の皆さま・参加者の皆さまには、この目的を妨げる以下の行為をご遠慮ください。</p>
-          <ul class="ng-list">
-            <li>他者の打牌への批判</li>
-            <li>煽り行為</li>
-            <li>参加者・視聴者への誹謗中傷（配信コメント・SNSを問わず）</li>
-            <li>談合・八百長・通し（サイン）などの不正行為</li>
-            <li>対局中に他者から助言を受ける行為、他家の配信を見ながら打つ行為（ゴースティング）</li>
-            <li>その他、運営が不適切と判断する行為</li>
-          </ul>
-          <p class="rule-block__lead">違反があった場合は、運営の判断により注意などの対応を行うことがあります。</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== 9. STAFF（data/staff.json から生成） ===== -->
-    <section class="section section--tint" id="staff" aria-labelledby="staff-heading">
+    <!-- ===== 8. STAFF（data/staff.json から生成） ===== -->
+    <section class="section" id="staff" aria-labelledby="staff-heading">
       <div class="shell">
         <header class="sect-head">
           <p class="sect-head__en">CAST &amp; STAFF</p>
