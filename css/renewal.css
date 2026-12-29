@@ -822,3 +822,7 @@ a.team-card:focus-visible { outline: 3px solid var(--c-accent); outline-offset: 
 .member--leader { border-color: #EBD3A0; background: linear-gradient(180deg, #FFFCF5, #FFF8F1); }
 .td-member--leader { border-color: #EBD3A0; background: linear-gradient(180deg, #FFFCF5, #FFF8F1); }
 .td-member .leader-mark { margin-bottom: 0.15rem; }
+
+/* 同点時の優先順位（共通設定の下に小さく） */
+.tiebreak-note { margin: 0.9rem 0 0; padding-top: 0.7rem; border-top: 1px dashed var(--c-border); font-size: 0.78rem; line-height: 1.7; color: var(--c-ink-soft); }
+.tiebreak-note__label { display: inline-block; margin-right: 0.5em; padding: 0 0.5em; border-radius: 4px; background: var(--c-accent-soft); color: var(--c-accent-deep); font-family: var(--font-en); font-weight: 600; font-size: 0.66rem; letter-spacing: 0.12em; vertical-align: 1px; }

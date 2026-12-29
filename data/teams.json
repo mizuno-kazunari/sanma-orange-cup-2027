@@ -37,6 +37,306 @@
         }
       ],
       "description": "チーム紹介文のサンプルです。正式なチーム紹介が決まりしだい、こちらに掲載します。"
+    },
+    {
+      "id": "team-01",
+      "no": 1,
+      "name": "チーム名 未定",
+      "nameEn": "COMING SOON",
+      "logo": "",
+      "members": [
+        {
+          "role": "リーダー",
+          "name": "未定",
+          "nameEn": "TBA",
+          "image": "",
+          "links": {}
+        },
+        {
+          "role": "メンバー",
+          "name": "未定",
+          "nameEn": "TBA",
+          "image": "",
+          "links": {}
+        },
+        {
+          "role": "メンバー",
+          "name": "未定",
+          "nameEn": "TBA",
+          "image": "",
+          "links": {}
+        }
+      ]
+    },
+    {
+      "id": "team-02",
+      "no": 2,
+      "name": "チーム名 未定",
+      "nameEn": "COMING SOON",
+      "logo": "",
+      "members": [
+        {
+          "role": "リーダー",
+          "name": "未定",
+          "nameEn": "TBA",
+          "image": "",
+          "links": {}
+        },
+        {
+          "role": "メンバー",
+          "name": "未定",
+          "nameEn": "TBA",
+          "image": "",
+          "links": {}
+        },
+        {
+          "role": "メンバー",
+          "name": "未定",
+          "nameEn": "TBA",
+          "image": "",
+          "links": {}
+        }
+      ]
+    },
+    {
+      "id": "team-03",
+      "no": 3,
+      "name": "チーム名 未定",
+      "nameEn": "COMING SOON",
+      "logo": "",
+      "members": [
+        {
+          "role": "リーダー",
+          "name": "未定",
+          "nameEn": "TBA",
+          "image": "",
+          "links": {}
+        },
+        {
+          "role": "メンバー",
+          "name": "未定",
+          "nameEn": "TBA",
+          "image": "",
+          "links": {}
+        },
+        {
+          "role": "メンバー",
+          "name": "未定",
+          "nameEn": "TBA",
+          "image": "",
+          "links": {}
+        }
+      ]
+    },
+    {
+      "id": "team-04",
+      "no": 4,
+      "name": "チーム名 未定",
+      "nameEn": "COMING SOON",
+      "logo": "",
+      "members": [
+        {
+          "role": "リーダー",
+          "name": "未定",
+          "nameEn": "TBA",
+          "image": "",
+          "links": {}
+        },
+        {
+          "role": "メンバー",
+          "name": "未定",
+          "nameEn": "TBA",
+          "image": "",
+          "links": {}
+        },
+        {
+          "role": "メンバー",
+          "name": "未定",
+          "nameEn": "TBA",
+          "image": "",
+          "links": {}
+        }
+      ]
+    },
+    {
+      "id": "team-05",
+      "no": 5,
+      "name": "チーム名 未定",
+      "nameEn": "COMING SOON",
+      "logo": "",
+      "members": [
+        {
+          "role": "リーダー",
+          "name": "未定",
+          "nameEn": "TBA",
+          "image": "",
+          "links": {}
+        },
+        {
+          "role": "メンバー",
+          "name": "未定",
+          "nameEn": "TBA",
+          "image": "",
+          "links": {}
+        },
+        {
+          "role": "メンバー",
+          "name": "未定",
+          "nameEn": "TBA",
+          "image": "",
+          "links": {}
+        }
+      ]
+    },
+    {
+      "id": "team-06",
+      "no": 6,
+      "name": "チーム名 未定",
+      "nameEn": "COMING SOON",
+      "logo": "",
+      "members": [
+        {
+          "role": "リーダー",
+          "name": "未定",
+          "nameEn": "TBA",
+          "image": "",
+          "links": {}
+        },
+        {
+          "role": "メンバー",
+          "name": "未定",
+          "nameEn": "TBA",
+          "image": "",
+          "links": {}
+        },
+        {
+          "role": "メンバー",
+          "name": "未定",
+          "nameEn": "TBA",
+          "image": "",
+          "links": {}
+        }
+      ]
+    },
+    {
+      "id": "team-07",
+      "no": 7,
+      "name": "チーム名 未定",
+      "nameEn": "COMING SOON",
+      "logo": "",
+      "members": [
+        {
+          "role": "リーダー",
+          "name": "未定",
+          "nameEn": "TBA",
+          "image": "",
+          "links": {}
+        },
+        {
+          "role": "メンバー",
+          "name": "未定",
+          "nameEn": "TBA",
+          "image": "",
+          "links": {}
+        },
+        {
+          "role": "メンバー",
+          "name": "未定",
+          "nameEn": "TBA",
+          "image": "",
+          "links": {}
+        }
+      ]
+    },
+    {
+      "id": "team-08",
+      "no": 8,
+      "name": "チーム名 未定",
+      "nameEn": "COMING SOON",
+      "logo": "",
+      "members": [
+        {
+          "role": "リーダー",
+          "name": "未定",
+          "nameEn": "TBA",
+          "image": "",
+          "links": {}
+        },
+        {
+          "role": "メンバー",
+          "name": "未定",
+          "nameEn": "TBA",
+          "image": "",
+          "links": {}
+        },
+        {
+          "role": "メンバー",
+          "name": "未定",
+          "nameEn": "TBA",
+          "image": "",
+          "links": {}
+        }
+      ]
+    },
+    {
+      "id": "team-09",
+      "no": 9,
+      "name": "チーム名 未定",
+      "nameEn": "COMING SOON",
+      "logo": "",
+      "members": [
+        {
+          "role": "リーダー",
+          "name": "未定",
+          "nameEn": "TBA",
+          "image": "",
+          "links": {}
+        },
+        {
+          "role": "メンバー",
+          "name": "未定",
+          "nameEn": "TBA",
+          "image": "",
+          "links": {}
+        },
+        {
+          "role": "メンバー",
+          "name": "未定",
+          "nameEn": "TBA",
+          "image": "",
+          "links": {}
+        }
+      ]
+    },
+    {
+      "id": "team-10",
+      "no": 10,
+      "name": "チーム名 未定",
+      "nameEn": "COMING SOON",
+      "logo": "",
+      "members": [
+        {
+          "role": "リーダー",
+          "name": "未定",
+          "nameEn": "TBA",
+          "image": "",
+          "links": {}
+        },
+        {
+          "role": "メンバー",
+          "name": "未定",
+          "nameEn": "TBA",
+          "image": "",
+          "links": {}
+        },
+        {
+          "role": "メンバー",
+          "name": "未定",
+          "nameEn": "TBA",
+          "image": "",
+          "links": {}
+        }
+      ]
     }
   ]
 }
