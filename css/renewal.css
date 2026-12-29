@@ -857,3 +857,5 @@ a.team-card:focus-visible { outline: 3px solid var(--c-accent); outline-offset: 
 .td-hero--merged .td-hero__titles { text-align: center; }
 .td-hero__desc { margin: 1.2rem auto 0; padding-top: 1.1rem; border-top: 1px dashed var(--c-border); max-width: 640px; text-align: left; }
 @media (min-width: 700px) { .td-hero.td-hero--merged { padding: 2.4rem 2.6rem 2.2rem; } }
+
+.about__catch { white-space: nowrap; font-size: clamp(1.05rem, 5.2vw, 1.6rem); }
