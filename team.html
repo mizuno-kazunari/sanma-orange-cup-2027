@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>チーム詳細｜三麻オレンジ杯</title>
+  <meta name="description" content="三麻オレンジ杯の出場チーム詳細。チーム名・メンバー・大会成績をご紹介します。">
+  <meta name="theme-color" content="#FF7A1A">
+  <link rel="icon" href="images/logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=M+PLUS+Rounded+1c:wght@400;500;700;800;900&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/renewal.css">
+</head>
+<body class="team-detail-page" id="top">
+  <a href="#main" class="sr-only">本文へスキップ</a>
+
+  <!-- ===== Header（ショートカットナビ：クリックで該当セクションへスムーズスクロール） ===== -->
+  <header class="hdr" id="site-header">
+    <div class="hdr__inner">
+      <a class="hdr__brand" href="index.html#top" data-nav aria-label="三麻オレンジ杯 トップへ">
+        <span class="hdr__brand-mark" aria-hidden="true"></span>
+        <span class="hdr__brand-text">
+          <span class="hdr__brand-ja">三麻オレンジ杯</span>
+          <span class="hdr__brand-en">SANMA ORANGE CUP</span>
+        </span>
+      </a>
+      <nav class="hdr__nav" aria-label="メインナビゲーション">
+        <ul>
+          <li><a href="index.html#about" data-nav><span class="ja">大会について</span><span class="en">ABOUT</span></a></li>
+          <li><a href="index.html#prize" data-nav><span class="ja">賞品</span><span class="en">PRIZE</span></a></li>
+          <li><a href="index.html#howto" data-nav><span class="ja">参加方法</span><span class="en">ENTRY</span></a></li>
+          <li><a href="index.html#schedule" data-nav><span class="ja">スケジュール</span><span class="en">SCHEDULE</span></a></li>
+          <li><a href="index.html#results" data-nav><span class="ja">大会結果</span><span class="en">RESULTS</span></a></li>
+          <li><a href="index.html#teams" data-nav><span class="ja">チーム紹介</span><span class="en">TEAMS</span></a></li>
+          <li><a href="index.html#rules" data-nav><span class="ja">大会ルール</span><span class="en">RULES</span></a></li>
+          <li><a href="index.html#staff" data-nav><span class="ja">実況・運営</span><span class="en">STAFF</span></a></li>
+        </ul>
+      </nav>
+      <button class="hdr__burger" type="button" aria-expanded="false" aria-controls="drawer" aria-label="メニューを開く">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="drawer" id="drawer" hidden>
+    <nav aria-label="モバイルナビゲーション">
+      <ul>
+        <li><a href="index.html#top" data-nav><span class="en">TOP</span><span class="ja">トップ</span></a></li>
+        <li><a href="index.html#about" data-nav><span class="en">ABOUT</span><span class="ja">大会について</span></a></li>
+        <li><a href="index.html#prize" data-nav><span class="en">PRIZE</span><span class="ja">賞品</span></a></li>
+        <li><a href="index.html#howto" data-nav><span class="en">ENTRY</span><span class="ja">参加方法</span></a></li>
+        <li><a href="index.html#schedule" data-nav><span class="en">SCHEDULE</span><span class="ja">スケジュール</span></a></li>
+        <li><a href="index.html#results" data-nav><span class="en">RESULTS</span><span class="ja">大会結果</span></a></li>
+        <li><a href="index.html#teams" data-nav><span class="en">TEAMS</span><span class="ja">チーム紹介</span></a></li>
+        <li><a href="index.html#rules" data-nav><span class="en">RULES</span><span class="ja">大会ルール</span></a></li>
+        <li><a href="index.html#staff" data-nav><span class="en">STAFF</span><span class="ja">実況・運営</span></a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="drawer-backdrop" data-drawer-close hidden></div>
+
+  <main id="main">
+    <section class="section td" aria-labelledby="td-name">
+      <div class="shell shell--narrow">
+        <p class="td__back"><a href="index.html#teams">‹ チーム紹介に戻る</a></p>
+        <div data-team-detail aria-live="polite">
+          <p class="sect-lead">読み込み中です…</p>
+        </div>
+        <p class="td__back td__back--bottom"><a href="index.html#teams">‹ チーム紹介に戻る</a></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== 10. FOOTER ===== -->
+  <footer class="ftr">
+    <div class="shell">
+      <p class="ftr__title">三麻オレンジ杯</p>
+      <p class="ftr__en">SANMA ORANGE CUP</p>
+      <p class="ftr__meta">
+        <span>主催 水野かずなり</span>
+        <a href="https://x.com/hashtag/%E4%B8%89%E9%BA%BB%E3%82%AA%E3%83%AC%E3%83%B3%E3%82%B8%E6%9D%AF" target="_blank" rel="noopener noreferrer">#三麻オレンジ杯</a>
+      </p>
+      <a class="ftr__top" href="#top" data-nav>BACK TO TOP</a>
+    </div>
+  </footer>
+
+  <script src="js/renewal.js" defer></script>
+  <script src="js/team.js" defer></script>
+</body>
+</html>

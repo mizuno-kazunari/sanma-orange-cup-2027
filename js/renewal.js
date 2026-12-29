@@ -200,52 +200,257 @@
   }
 
   // —— Teams ——
+  function teamIdOf(team, i) {
+    var id = team && team.id != null ? String(team.id).trim() : "";
+    return id || "team-" + String(i + 1).padStart(2, "0");
+  }
+
+  function teamCardHtml(team, i, sample, clone) {
+    var id = teamIdOf(team, i);
+    var badge = sample ? "SAMPLE" : "TEAM";
+    var members = (team.members || []).map(function (m) {
+      var leader = m.role === "リーダー";
+      return (
+        '<li class="member' + (leader ? " member--leader" : "") + '">' +
+        '<div class="member__photo">' + imageOrPlaceholder(m.image, clone ? "" : m.name, "person") + "</div>" +
+        '<div class="member__info">' +
+        (m.role ? '<span class="member__role">' + escapeHtml(m.role) + "</span>" : "") +
+        '<p class="member__name">' + escapeHtml(m.name) + "</p>" +
+        "</div></li>"
+      );
+    }).join("");
+    return (
+      '<a class="team-card" href="team.html?id=' + encodeURIComponent(id) + '"' + (clone ? ' tabindex="-1"' : "") + ">" +
+      '<span class="team-card__badge' + (sample ? " team-card__badge--sample" : "") + '">' + badge + "</span>" +
+      '<div class="team-card__head">' +
+      '<div class="team-card__logo">' + imageOrPlaceholder(team.logo, team.name ? team.name + " チームロゴ" : "", "team") + "</div>" +
+      '<div class="team-card__titles">' +
+      '<h3 class="team-card__name">' + escapeHtml(team.name) + "</h3>" +
+      (team.sub ? '<p class="team-card__sub">' + escapeHtml(team.sub) + "</p>" : "") +
+      "</div></div>" +
+      '<ul class="members">' + members + "</ul>" +
+      '<span class="team-card__more">チーム詳細を見る</span>' +
+      "</a>"
+    );
+  }
+
+  var teamsData = null;
+  var marquee = null;
+
   function renderTeams(data) {
     var root = document.querySelector("[data-teams]");
     if (!root) return;
+    teamsData = data;
     var teams = (data && data.teams) || [];
     var banner = document.querySelector("[data-teams-sample]");
     if (banner) banner.hidden = !(data && data.sample);
+    if (marquee) { marquee.destroy(); marquee = null; }
     if (!teams.length) {
+      root.className = "teams teams--fit";
       root.innerHTML = '<p class="sect-lead">出場チームは順次公開予定です。</p>';
       return;
     }
-    root.classList.toggle("teams--single", teams.length === 1);
-    root.innerHTML = teams.map(function (team, i) {
-      var sample = !!(data && data.sample);
-      var badge = sample ? "SAMPLE" : "TEAM " + String(i + 1).padStart(2, "0");
-      var members = (team.members || []).map(function (m) {
-        var leader = m.role === "リーダー";
-        return (
-          '<li class="member' + (leader ? " member--leader" : "") + '">' +
-          '<div class="member__photo">' + imageOrPlaceholder(m.image, m.name, "person") + "</div>" +
-          '<div class="member__info">' +
-          (m.role ? '<span class="member__role">' + escapeHtml(m.role) + "</span>" : "") +
-          '<p class="member__name">' + escapeHtml(m.name) + "</p>" +
-          snsLinks(m.links) +
-          "</div></li>"
-        );
-      }).join("");
-      return (
-        '<article class="team-card">' +
-        '<span class="team-card__badge' + (sample ? " team-card__badge--sample" : "") + '">' + badge + "</span>" +
-        '<div class="team-card__head">' +
-        '<div class="team-card__logo">' + imageOrPlaceholder(team.logo, team.name ? team.name + " チームロゴ" : "", "team") + "</div>" +
-        '<div class="team-card__titles">' +
-        '<h3 class="team-card__name">' + escapeHtml(team.name) + "</h3>" +
-        (team.sub ? '<p class="team-card__sub">' + escapeHtml(team.sub) + "</p>" : "") +
-        "</div></div>" +
-        '<ul class="members">' + members + "</ul>" +
-        "</article>"
-      );
-    }).join("");
+    layoutTeams();
+  }
+
+  function layoutTeams() {
+    var root = document.querySelector("[data-teams]");
+    var slider = document.querySelector("[data-teams-slider]");
+    if (!root || !teamsData) return;
+    var teams = teamsData.teams || [];
+    if (!teams.length) return;
+    var sample = !!teamsData.sample;
+    if (marquee) { marquee.destroy(); marquee = null; }
+    slider.classList.remove("is-marquee");
+    root.className = "teams";
+    root.removeAttribute("aria-label");
+
+    var cards = teams.map(function (t, i) { return teamCardHtml(t, i, sample, false); }).join("");
+    // まず1列に並べて、表示領域に収まるかを測る
+    root.innerHTML = '<div class="teams__group" data-teams-group>' + cards + "</div>";
+    var group = root.querySelector("[data-teams-group]");
+    var shellWidth = root.clientWidth;
+    var fits = teams.length <= 1 || group.getBoundingClientRect().width <= shellWidth + 1;
+    if (fits) {
+      root.classList.add("teams--fit");
+      root.innerHTML = cards;
+      return;
+    }
+    if (reduceMotion) {
+      // 自動では流さず、手動の横スクロール
+      root.classList.add("teams--manual");
+      root.innerHTML = cards;
+      root.setAttribute("tabindex", "0");
+      root.setAttribute("aria-label", "チーム紹介（横にスクロールできます）");
+      return;
+    }
+    root.removeAttribute("tabindex");
+    slider.classList.add("is-marquee");
+    // 画面幅を埋められるよう、足りなければ1セット内で繰り返す
+    var setHtml = cards;
+    var guard = 0;
+    while (group.getBoundingClientRect().width < window.innerWidth + 40 && guard < 20) {
+      group.insertAdjacentHTML("beforeend", teams.map(function (t, i) { return teamCardHtml(t, i, sample, true); }).join(""));
+      guard++;
+    }
+    var clone = group.cloneNode(true);
+    clone.setAttribute("aria-hidden", "true");
+    clone.removeAttribute("data-teams-group");
+    clone.querySelectorAll("a").forEach(function (a) { a.setAttribute("tabindex", "-1"); });
+    root.appendChild(clone);
+    marquee = startMarquee(root, group);
+  }
+
+  function startMarquee(root, group) {
+    var SPEED = 28; // px/秒
+    var pos = 0;
+    var last = 0;
+    var raf = 0;
+    var hover = false;
+    var touching = false;
+    var dragging = false;
+    var focused = false;
+    var resumeTimer = 0;
+    var holdUntil = 0;
+    var destroyed = false;
+    var dragStartX = 0;
+    var dragStartScroll = 0;
+    var moved = false;
+    var mouseDown = false;
+
+    function loopWidth() {
+      var gap = parseFloat(getComputedStyle(root).columnGap || getComputedStyle(root).gap) || 16;
+      return group.getBoundingClientRect().width + gap;
+    }
+    function normalize() {
+      var w = loopWidth();
+      if (w <= 0) return;
+      if (root.scrollLeft >= w) root.scrollLeft -= w * Math.floor(root.scrollLeft / w);
+      pos = root.scrollLeft;
+    }
+    function paused() {
+      return hover || touching || dragging || focused || Date.now() < holdUntil || document.hidden;
+    }
+    function frame(ts) {
+      if (destroyed) return;
+      if (!last) last = ts;
+      var dt = Math.min(0.1, (ts - last) / 1000);
+      last = ts;
+      if (paused()) {
+        pos = root.scrollLeft;
+      } else {
+        pos += SPEED * dt;
+        var w = loopWidth();
+        if (w > 0 && pos >= w) pos -= w;
+        root.scrollLeft = pos;
+      }
+      raf = window.requestAnimationFrame(frame);
+    }
+    function hold(ms) { holdUntil = Date.now() + ms; }
+
+    function onEnter(e) { if (e.pointerType === "mouse") hover = true; }
+    function onLeave(e) { if (e.pointerType === "mouse") hover = false; }
+    function onDown(e) {
+      moved = false;
+      if (e.pointerType === "mouse") {
+        if (e.button !== 0) return;
+        mouseDown = true;
+        dragStartX = e.clientX;
+        dragStartScroll = root.scrollLeft;
+      } else {
+        touching = true;
+      }
+    }
+    function onMove(e) {
+      if (!mouseDown) return;
+      var dx = e.clientX - dragStartX;
+      if (!dragging && Math.abs(dx) > 6) {
+        dragging = true;
+        root.classList.add("is-dragging");
+      }
+      if (dragging) {
+        moved = true;
+        root.scrollLeft = dragStartScroll - dx;
+        normalize();
+      }
+    }
+    function onUp(e) {
+      if (e.pointerType === "mouse") {
+        mouseDown = false;
+        if (dragging) {
+          dragging = false;
+          root.classList.remove("is-dragging");
+          window.setTimeout(function () { moved = false; }, 0);
+        }
+      } else {
+        touching = false;
+        hold(1200);
+      }
+    }
+    function onClick(e) {
+      if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; }
+    }
+    function onScroll() {
+      var w = loopWidth();
+      if (w > 0 && root.scrollLeft >= w) root.scrollLeft -= w;
+    }
+    function onFocusIn() { focused = true; }
+    function onFocusOut(e) { if (!root.contains(e.relatedTarget)) focused = false; }
+    function onWheel() { hold(1500); }
+
+    root.addEventListener("pointerenter", onEnter);
+    root.addEventListener("pointerleave", onLeave);
+    root.addEventListener("pointerdown", onDown);
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onUp);
+    window.addEventListener("pointercancel", onUp);
+    root.addEventListener("click", onClick, true);
+    root.addEventListener("scroll", onScroll, { passive: true });
+    root.addEventListener("focusin", onFocusIn);
+    root.addEventListener("focusout", onFocusOut);
+    root.addEventListener("wheel", onWheel, { passive: true });
+    root.addEventListener("dragstart", function (e) { e.preventDefault(); });
+
+    raf = window.requestAnimationFrame(frame);
+    return {
+      destroy: function () {
+        destroyed = true;
+        window.cancelAnimationFrame(raf);
+        window.clearTimeout(resumeTimer);
+        root.removeEventListener("pointerenter", onEnter);
+        root.removeEventListener("pointerleave", onLeave);
+        root.removeEventListener("pointerdown", onDown);
+        window.removeEventListener("pointermove", onMove);
+        window.removeEventListener("pointerup", onUp);
+        window.removeEventListener("pointercancel", onUp);
+        root.removeEventListener("click", onClick, true);
+        root.removeEventListener("scroll", onScroll);
+        root.removeEventListener("focusin", onFocusIn);
+        root.removeEventListener("focusout", onFocusOut);
+        root.removeEventListener("wheel", onWheel);
+        root.classList.remove("is-dragging");
+      }
+    };
   }
 
   if (document.querySelector("[data-teams]")) {
     loadJson("data/teams.json").then(renderTeams).catch(function () {
       var root = document.querySelector("[data-teams]");
-      if (root) root.innerHTML = '<p class="sect-lead">出場チームは順次公開予定です。</p>';
+      if (root) { root.className = "teams teams--fit"; root.innerHTML = '<p class="sect-lead">出場チームは順次公開予定です。</p>'; }
     });
+    var relayoutTimer = 0;
+    var lastWidth = window.innerWidth;
+    window.addEventListener("resize", function () {
+      if (window.innerWidth === lastWidth) return;
+      lastWidth = window.innerWidth;
+      window.clearTimeout(relayoutTimer);
+      relayoutTimer = window.setTimeout(layoutTeams, 150);
+    });
+    if (window.matchMedia) {
+      var mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+      var onMq = function (e) { reduceMotion = e.matches; layoutTeams(); };
+      if (mq.addEventListener) mq.addEventListener("change", onMq);
+    }
   }
 
   // —— Staff ——

@@ -31,11 +31,11 @@
       <nav class="hdr__nav" aria-label="メインナビゲーション">
         <ul>
           <li><a href="#about" data-nav><span class="ja">大会について</span><span class="en">ABOUT</span></a></li>
+          <li><a href="#prize" data-nav><span class="ja">賞品</span><span class="en">PRIZE</span></a></li>
           <li><a href="#howto" data-nav><span class="ja">参加方法</span><span class="en">ENTRY</span></a></li>
           <li><a href="#schedule" data-nav><span class="ja">スケジュール</span><span class="en">SCHEDULE</span></a></li>
           <li><a href="#results" data-nav><span class="ja">大会結果</span><span class="en">RESULTS</span></a></li>
           <li><a href="#teams" data-nav><span class="ja">チーム紹介</span><span class="en">TEAMS</span></a></li>
-          <li><a href="#prize" data-nav><span class="ja">賞品</span><span class="en">PRIZE</span></a></li>
           <li><a href="#rules" data-nav><span class="ja">大会ルール</span><span class="en">RULES</span></a></li>
           <li><a href="#staff" data-nav><span class="ja">実況・運営</span><span class="en">STAFF</span></a></li>
         </ul>
@@ -51,11 +51,11 @@
       <ul>
         <li><a href="#top" data-nav><span class="en">TOP</span><span class="ja">トップ</span></a></li>
         <li><a href="#about" data-nav><span class="en">ABOUT</span><span class="ja">大会について</span></a></li>
+        <li><a href="#prize" data-nav><span class="en">PRIZE</span><span class="ja">賞品</span></a></li>
         <li><a href="#howto" data-nav><span class="en">ENTRY</span><span class="ja">参加方法</span></a></li>
         <li><a href="#schedule" data-nav><span class="en">SCHEDULE</span><span class="ja">スケジュール</span></a></li>
         <li><a href="#results" data-nav><span class="en">RESULTS</span><span class="ja">大会結果</span></a></li>
         <li><a href="#teams" data-nav><span class="en">TEAMS</span><span class="ja">チーム紹介</span></a></li>
-        <li><a href="#prize" data-nav><span class="en">PRIZE</span><span class="ja">賞品</span></a></li>
         <li><a href="#rules" data-nav><span class="en">RULES</span><span class="ja">大会ルール</span></a></li>
         <li><a href="#staff" data-nav><span class="en">STAFF</span><span class="ja">実況・運営</span></a></li>
       </ul>
@@ -182,8 +182,41 @@
       </div>
     </section>
 
-    <!-- ===== 3. HOW TO JOIN ===== -->
-    <section class="section section--tint" id="howto" aria-labelledby="howto-heading">
+    <!-- ===== 3. PRIZE ===== -->
+    <section class="section section--tint" id="prize" aria-labelledby="prize-heading">
+      <div class="shell">
+        <header class="sect-head">
+          <p class="sect-head__en">PRIZE</p>
+          <h2 id="prize-heading">賞品</h2>
+        </header>
+        <div class="prizes">
+          <article class="prize-card prize-card--1">
+            <p class="prize-card__rank"><span>優勝</span></p>
+            <h3>優勝チーム</h3>
+            <p class="prize-card__item">Amazonギフト券</p>
+            <p class="prize-card__amount"><span class="num">30,000</span>円分</p>
+            <p class="prize-card__each">10,000円分 × 3名</p>
+          </article>
+          <article class="prize-card prize-card--2">
+            <p class="prize-card__rank"><span>準優勝</span></p>
+            <h3>準優勝チーム</h3>
+            <p class="prize-card__item">スイーツカタログ</p>
+            <p class="prize-card__amount"><span class="num">9,000</span>円相当</p>
+            <p class="prize-card__each">3,000円相当 × 3名</p>
+          </article>
+          <article class="prize-card prize-card--sp">
+            <p class="prize-card__rank"><span>特別賞</span></p>
+            <h3>最多点数賞</h3>
+            <p class="prize-card__item">オレンジギフト</p>
+            <p class="prize-card__amount"><span class="num">3,000</span>円相当</p>
+            <p class="prize-card__each">&nbsp;</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 4. HOW TO JOIN ===== -->
+    <section class="section" id="howto" aria-labelledby="howto-heading">
       <div class="shell">
         <header class="sect-head">
           <p class="sect-head__en">HOW TO JOIN</p>
@@ -211,8 +244,8 @@
       </div>
     </section>
 
-    <!-- ===== 4. SCHEDULE（イチナナV麻雀リーグHPのスケジュール構成を踏襲） ===== -->
-    <section class="section" id="schedule" aria-labelledby="schedule-heading">
+    <!-- ===== 5. SCHEDULE（イチナナV麻雀リーグHPのスケジュール構成を踏襲） ===== -->
+    <section class="section section--tint" id="schedule" aria-labelledby="schedule-heading">
       <div class="shell shell--narrow">
         <header class="sect-head">
           <p class="sect-head__en">SCHEDULE</p>
@@ -257,8 +290,8 @@
       </div>
     </section>
 
-    <!-- ===== 5. RESULTS（イチナナV麻雀リーグHPのリザルト構成＋data/results.json） ===== -->
-    <section class="section section--tint" id="results" aria-labelledby="results-heading">
+    <!-- ===== 6. RESULTS（イチナナV麻雀リーグHPのリザルト構成＋data/results.json） ===== -->
+    <section class="section" id="results" aria-labelledby="results-heading">
       <div class="shell shell--narrow">
         <header class="sect-head">
           <p class="sect-head__en">RESULTS</p>
@@ -340,8 +373,8 @@
       </div>
     </section>
 
-    <!-- ===== 6. TEAMS（data/teams.json から生成） ===== -->
-    <section class="section" id="teams" aria-labelledby="teams-heading">
+    <!-- ===== 7. TEAMS（data/teams.json から生成） ===== -->
+    <section class="section section--tint" id="teams" aria-labelledby="teams-heading">
       <div class="shell">
         <header class="sect-head">
           <p class="sect-head__en">TEAMS</p>
@@ -349,41 +382,10 @@
         </header>
         <p class="sect-lead">出場チームは、確定しだいこちらでご紹介します。</p>
         <p class="sample-banner" data-teams-sample hidden>※現在はサンプル表示です（チーム名・メンバーは仮のものです）</p>
-        <div class="teams" data-teams>
-          <noscript><p class="sect-lead">チーム紹介の表示にはJavaScriptが必要です。</p></noscript>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== 7. PRIZE ===== -->
-    <section class="section section--tint" id="prize" aria-labelledby="prize-heading">
-      <div class="shell">
-        <header class="sect-head">
-          <p class="sect-head__en">PRIZE</p>
-          <h2 id="prize-heading">賞品</h2>
-        </header>
-        <div class="prizes">
-          <article class="prize-card prize-card--1">
-            <p class="prize-card__rank"><span>優勝</span></p>
-            <h3>優勝チーム</h3>
-            <p class="prize-card__item">Amazonギフト券</p>
-            <p class="prize-card__amount"><span class="num">30,000</span>円分</p>
-            <p class="prize-card__each">10,000円分 × 3名</p>
-          </article>
-          <article class="prize-card prize-card--2">
-            <p class="prize-card__rank"><span>準優勝</span></p>
-            <h3>準優勝チーム</h3>
-            <p class="prize-card__item">スイーツカタログ</p>
-            <p class="prize-card__amount"><span class="num">9,000</span>円相当</p>
-            <p class="prize-card__each">3,000円相当 × 3名</p>
-          </article>
-          <article class="prize-card prize-card--sp">
-            <p class="prize-card__rank"><span>特別賞</span></p>
-            <h3>最多点数賞</h3>
-            <p class="prize-card__item">オレンジギフト</p>
-            <p class="prize-card__amount"><span class="num">3,000</span>円相当</p>
-            <p class="prize-card__each">&nbsp;</p>
-          </article>
+        <div class="teams-slider" data-teams-slider>
+          <div class="teams" data-teams>
+            <noscript><p class="sect-lead">チーム紹介の表示にはJavaScriptが必要です。</p></noscript>
+          </div>
         </div>
       </div>
     </section>

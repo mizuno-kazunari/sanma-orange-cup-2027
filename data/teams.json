@@ -1,5 +1,5 @@
 {
-  "_note": "出場チームのデータ。teams に1チームずつ追加すると、HPの「チーム紹介」にカードが増えます。sample: true のあいだは「サンプル表示」の案内が出ます。正式なチームを載せたら false にしてください。画像は images/teams/ などに置き、パスを書きます。空欄ならプレースホルダー表示になります。",
+  "_note": "出場チームのデータ。teams に1チームずつ追加すると、HPの「チーム紹介」にカードが増えます。sample: true のあいだは「サンプル表示」の案内が出ます。正式なチームを載せたら false にしてください。画像は images/teams/ などに置き、パスを書きます。空欄ならプレースホルダー表示になります。id はチーム詳細ページ（team.html?id=...）で使う重複しない英数字のIDです。description（チーム紹介文）と members の profile（メンバー紹介文）は任意で、書いた場合だけ詳細ページに表示されます。",
   "sample": true,
   "teams": [
     {
@@ -16,7 +16,8 @@
             "x": "https://x.com/mizunokazunari",
             "youtube": "https://www.youtube.com/@OrangeGlasses",
             "live17": "https://17.live/ja/profile/r/2182032"
-          }
+          },
+          "profile": "プロフィールのサンプルです。"
         },
         {
           "role": "メンバー",
@@ -30,7 +31,8 @@
           "image": "",
           "links": {}
         }
-      ]
+      ],
+      "description": "チーム紹介文のサンプルです。正式なチーム紹介が決まりしだい、こちらに掲載します。"
     }
   ]
 }
