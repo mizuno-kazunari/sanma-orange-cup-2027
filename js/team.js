@@ -194,7 +194,7 @@
         (m.profile ? '<p class="td-member__profile">' + nl2br(m.profile) + "</p>" : "") +
         snsLinks(m.links) +
         "</div>" +
-        (m.comment ? '<div class="td-member__comment"><span class="td-member__comment-label">ひとこと</span><p>' + nl2br(m.comment) + "</p></div>" : "") +
+        (m.comment ? '<div class="td-member__comment"><p>' + nl2br(m.comment) + "</p></div>" : "") +
         "</li>"
       );
     }).join("");
