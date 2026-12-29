@@ -4,37 +4,40 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>三麻オレンジ杯</title>
-  <meta name="description" content="三麻オレンジ杯。じゃんたま（雀魂）三人麻雀のチーム戦。2027年4月9日（金）〜11日（日）開催。主催 水野かずなり。#三麻オレンジ杯">
+  <meta name="description" content="三麻オレンジ杯。雀魂（じゃんたま）三人麻雀の3人1組チーム戦。予選 2027年4月9日（金）0:00〜11日（日）23:59、決勝 4月17日（土）20:00開始予定。主催 水野かずなり。#三麻オレンジ杯">
   <meta name="theme-color" content="#FF7A1A">
   <link rel="icon" href="images/logo.png" type="image/png">
+  <meta property="og:title" content="三麻オレンジ杯">
+  <meta property="og:description" content="雀魂（じゃんたま）三人麻雀の3人1組チーム戦。予選 2027年4月9日（金）〜11日（日）、決勝 4月17日（土）20:00開始予定。">
+  <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=M+PLUS+Rounded+1c:wght@400;500;700;800;900&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/renewal.css">
 </head>
 <body>
-  <div class="site-orbs" aria-hidden="true">
-    <span class="site-orb site-orb--1"></span>
-    <span class="site-orb site-orb--2"></span>
-    <span class="site-orb site-orb--3"></span>
-    <span class="site-orb site-orb--4"></span>
-  </div>
   <a href="#main" class="sr-only">本文へスキップ</a>
 
+  <!-- ===== Header（ショートカットナビ：クリックで該当セクションへスムーズスクロール） ===== -->
   <header class="hdr" id="site-header">
     <div class="hdr__inner">
-      <a class="hdr__brand" href="#top" aria-label="三麻オレンジ杯 ホーム">
-        <span class="hdr__brand-ja">三麻オレンジ杯</span>
-        <span class="hdr__brand-en">SANMA ORANGE CUP</span>
+      <a class="hdr__brand" href="#top" data-nav aria-label="三麻オレンジ杯 トップへ">
+        <span class="hdr__brand-mark" aria-hidden="true"></span>
+        <span class="hdr__brand-text">
+          <span class="hdr__brand-ja">三麻オレンジ杯</span>
+          <span class="hdr__brand-en">SANMA ORANGE CUP</span>
+        </span>
       </a>
       <nav class="hdr__nav" aria-label="メインナビゲーション">
         <ul>
-          <li><a href="#top"><span class="ja">ホーム</span><span class="en">HOME</span></a></li>
-          <li><a href="#about"><span class="ja">大会について</span><span class="en">ABOUT</span></a></li>
-          <li><a href="#format"><span class="ja">形式</span><span class="en">FORMAT</span></a></li>
-          <li><a href="#rules"><span class="ja">ルール</span><span class="en">RULES</span></a></li>
-          <li><a href="#teams"><span class="ja">チーム</span><span class="en">TEAMS</span></a></li>
-          <li><a href="#results"><span class="ja">リザルト</span><span class="en">RESULTS</span></a></li>
+          <li><a href="#about" data-nav><span class="ja">大会について</span><span class="en">ABOUT</span></a></li>
+          <li><a href="#howto" data-nav><span class="ja">参加方法</span><span class="en">ENTRY</span></a></li>
+          <li><a href="#schedule" data-nav><span class="ja">スケジュール</span><span class="en">SCHEDULE</span></a></li>
+          <li><a href="#results" data-nav><span class="ja">大会結果</span><span class="en">RESULTS</span></a></li>
+          <li><a href="#teams" data-nav><span class="ja">チーム紹介</span><span class="en">TEAMS</span></a></li>
+          <li><a href="#prize" data-nav><span class="ja">賞品</span><span class="en">PRIZE</span></a></li>
+          <li><a href="#rules" data-nav><span class="ja">大会ルール</span><span class="en">RULES</span></a></li>
+          <li><a href="#staff" data-nav><span class="ja">実況・運営</span><span class="en">STAFF</span></a></li>
         </ul>
       </nav>
       <button class="hdr__burger" type="button" aria-expanded="false" aria-controls="drawer" aria-label="メニューを開く">
@@ -46,286 +49,221 @@
   <div class="drawer" id="drawer" hidden>
     <nav aria-label="モバイルナビゲーション">
       <ul>
-        <li><a href="#top"><span class="en">HOME</span><span class="ja">ホーム</span></a></li>
-        <li><a href="#about"><span class="en">ABOUT</span><span class="ja">大会について</span></a></li>
-        <li><a href="#format"><span class="en">FORMAT</span><span class="ja">形式</span></a></li>
-        <li><a href="#rules"><span class="en">RULES</span><span class="ja">ルール</span></a></li>
-        <li><a href="#teams"><span class="en">TEAMS</span><span class="ja">チーム</span></a></li>
-        <li><a href="#results"><span class="en">RESULTS</span><span class="ja">リザルト</span></a></li>
+        <li><a href="#top" data-nav><span class="en">TOP</span><span class="ja">トップ</span></a></li>
+        <li><a href="#about" data-nav><span class="en">ABOUT</span><span class="ja">大会について</span></a></li>
+        <li><a href="#howto" data-nav><span class="en">ENTRY</span><span class="ja">参加方法</span></a></li>
+        <li><a href="#schedule" data-nav><span class="en">SCHEDULE</span><span class="ja">スケジュール</span></a></li>
+        <li><a href="#results" data-nav><span class="en">RESULTS</span><span class="ja">大会結果</span></a></li>
+        <li><a href="#teams" data-nav><span class="en">TEAMS</span><span class="ja">チーム紹介</span></a></li>
+        <li><a href="#prize" data-nav><span class="en">PRIZE</span><span class="ja">賞品</span></a></li>
+        <li><a href="#rules" data-nav><span class="en">RULES</span><span class="ja">大会ルール</span></a></li>
+        <li><a href="#staff" data-nav><span class="en">STAFF</span><span class="ja">実況・運営</span></a></li>
       </ul>
     </nav>
   </div>
+  <div class="drawer-backdrop" data-drawer-close hidden></div>
 
   <main id="main">
+    <!-- ===== 1. HERO ===== -->
     <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="hero__veil" aria-hidden="true"></div>
-      <div class="hero__content">
-        <div class="hero__logo-plate">
-          <img
-            class="hero__logo"
-            src="images/logo.png"
-            alt="三麻オレンジ杯 ロゴ"
-          >
-        </div>
-        <div class="cd cd--hero" data-countdown="kickoff" data-target="2027-04-09T00:00:00+09:00" aria-live="polite">
-          <p class="cd__label">開幕まで</p>
-          <p class="cd__sub">予選開始：2027年4月9日（金）0:00（Asia/Tokyo）</p>
-          <div class="cd__grid" data-cd-grid>
-            <div class="cd__unit"><span class="cd__num" data-cd="days">--</span><span class="cd__cap">DAYS</span></div>
-            <span class="cd__sep" aria-hidden="true">:</span>
-            <div class="cd__unit"><span class="cd__num" data-cd="hours">--</span><span class="cd__cap">HOURS</span></div>
-            <span class="cd__sep" aria-hidden="true">:</span>
-            <div class="cd__unit"><span class="cd__num" data-cd="mins">--</span><span class="cd__cap">MIN</span></div>
-            <span class="cd__sep" aria-hidden="true">:</span>
-            <div class="cd__unit"><span class="cd__num" data-cd="secs">--</span><span class="cd__cap">SEC</span></div>
+      <div class="hero__deco" aria-hidden="true">
+        <span class="hero__blob hero__blob--1"></span>
+        <span class="hero__blob hero__blob--2"></span>
+        <span class="hero__blob hero__blob--3"></span>
+        <span class="hero__dots"></span>
+      </div>
+      <div class="hero__inner">
+        <div class="hero__visual">
+          <div class="hero__logo-plate">
+            <img class="hero__logo" src="images/logo.png" alt="三麻オレンジ杯 ロゴ">
           </div>
-          <p class="cd__done" data-cd-done hidden>大会期間中</p>
         </div>
-        <p class="hero__eyebrow">
-          <span class="hero__eyebrow-line" aria-hidden="true"></span>
-          SANMA ORANGE CUP
-          <span class="hero__eyebrow-line" aria-hidden="true"></span>
-        </p>
-        <h1 class="hero__title" id="hero-title">
-          <span class="hero__title-ja">三麻オレンジ杯</span>
-          <span class="hero__title-en">3人麻雀チーム戦</span>
-        </h1>
-        <p class="hero__tagline">初心者歓迎、楽しく戦うことを最優先に。</p>
-        <p class="hero__dates">予選 2027年4月9日（金）0:00〜11日（日）23:59 ／ 決勝 4月17日（土）20:00〜</p>
-        <p class="hero__meta">
-          <span class="hero__meta-item">主催：水野かずなり</span>
-          <span class="hero__meta-sep" aria-hidden="true">｜</span>
-          <span class="hero__meta-item">じゃんたま 3人麻雀</span>
-          <span class="hero__meta-sep" aria-hidden="true">｜</span>
-          <span class="hero__meta-item">#三麻オレンジ杯</span>
-        </p>
-        <div class="hero__cta">
-          <a class="btn btn-entry" href="#teams">出場チームを見る</a>
-          <a class="btn btn-ghost" href="#rules">大会ルールを見る</a>
+
+        <div class="hero__content">
+          <p class="hero__eyebrow"><span>SANMA ORANGE CUP</span></p>
+          <h1 class="hero__title" id="hero-title">
+            <span class="hero__title-ja">三麻オレンジ杯</span>
+            <span class="hero__title-sub">雀魂 3人麻雀チーム戦</span>
+          </h1>
+
+          <dl class="hero__dates">
+            <div class="hero__date">
+              <dt>予選</dt>
+              <dd><span class="nowrap">2027年4月9日（金）0:00</span> 〜<br class="sp-only"> <span class="nowrap">11日（日）23:59</span></dd>
+            </div>
+            <div class="hero__date">
+              <dt>決勝</dt>
+              <dd><span class="nowrap">2027年4月17日（土）20:00</span> <span class="nowrap">開始予定</span></dd>
+            </div>
+          </dl>
+
+          <div class="cd cd--hero" data-countdown="kickoff" data-target="2027-04-09T00:00:00+09:00" aria-live="polite">
+            <p class="cd__label">開幕まで</p>
+            <div class="cd__grid" data-cd-grid>
+              <div class="cd__unit"><span class="cd__num" data-cd="days">--</span><span class="cd__cap">DAYS</span></div>
+              <span class="cd__sep" aria-hidden="true">:</span>
+              <div class="cd__unit"><span class="cd__num" data-cd="hours">--</span><span class="cd__cap">HOURS</span></div>
+              <span class="cd__sep" aria-hidden="true">:</span>
+              <div class="cd__unit"><span class="cd__num" data-cd="mins">--</span><span class="cd__cap">MIN</span></div>
+              <span class="cd__sep" aria-hidden="true">:</span>
+              <div class="cd__unit"><span class="cd__num" data-cd="secs">--</span><span class="cd__cap">SEC</span></div>
+            </div>
+            <p class="cd__sub">予選開始：2027年4月9日（金）0:00（日本時間）</p>
+            <p class="cd__done" data-cd-done hidden>大会期間中</p>
+          </div>
+
+          <p class="hero__meta">
+            <span>主催：水野かずなり</span>
+            <a class="hero__tag" href="https://x.com/hashtag/%E4%B8%89%E9%BA%BB%E3%82%AA%E3%83%AC%E3%83%B3%E3%82%B8%E6%9D%AF" target="_blank" rel="noopener noreferrer">#三麻オレンジ杯</a>
+          </p>
+
+          <div class="hero__cta">
+            <a class="btn btn--primary" href="#teams" data-nav>出場チームを見る</a>
+            <a class="btn btn--ghost" href="#rules" data-nav>大会ルールを見る</a>
+          </div>
         </div>
       </div>
-      <div class="hero__scroll" aria-hidden="true">
-        <span class="hero__scroll-txt">SCROLL</span>
-        <span class="hero__scroll-line"></span>
-      </div>
+      <a class="hero__scroll" href="#about" data-nav aria-label="大会についてへスクロール">
+        <span>SCROLL</span>
+        <i aria-hidden="true"></i>
+      </a>
     </section>
 
-    <section class="section" id="about" aria-labelledby="about-heading">
+    <!-- ===== 2. ABOUT ===== -->
+    <section class="section section--about" id="about" aria-labelledby="about-heading">
       <div class="shell">
-        <div class="sect-head">
-          <div>
-            <div class="en">ABOUT</div>
-            <h2 id="about-heading">大会について</h2>
-          </div>
-        </div>
+        <header class="sect-head">
+          <p class="sect-head__en">ABOUT</p>
+          <h2 id="about-heading">大会について</h2>
+        </header>
 
         <div class="about">
-          <div class="washi about__text">
-            <p>「三麻オレンジ杯」は、オレンジを基調にした可愛いポップな雰囲気の、じゃんたま（雀魂）三人麻雀チーム戦です。主催者・水野かずなりのトレードマークカラーを活かして、わくわくする三日間をお届けします。</p>
-            <p>参加しやすいこと、楽しく戦うことをいちばん大切にしています。初心者の方も大歓迎です。</p>
+          <div class="about__lead card">
+            <p class="about__catch">楽しく戦うことを、<br class="sp-only">いちばん大切に。</p>
+            <p>「三麻オレンジ杯」は、雀魂（じゃんたま）三人麻雀の3人1組チーム戦です。本大会は、楽しく戦うことを最優先にしています。</p>
+            <p>規模はリーダー約33名・総勢約99名を想定しています。</p>
             <p>かずなり公式配信は、イチナナ（17LIVE）とYouTubeでの同時配信を予定しています。</p>
-            <p class="viewer-note">視聴者の皆さまへ：他者の打牌への批判、煽り行為、誹謗中傷はご遠慮ください。温かい応援をよろしくお願いします！</p>
           </div>
 
-          <div class="about-stack">
-            <div class="washi about__info">
-              <dl>
-                <div>
-                  <dt>開催期間</dt>
-                  <dd>予選：<span class="nowrap">2027年4月9日（金）0:00</span> 〜 <span class="nowrap">11日（日）23:59</span>（丸3日間）<br>決勝：<span class="nowrap">2027年4月17日（土）20:00開始予定</span></dd>
-                </div>
-                <div>
-                  <dt>形　式</dt>
-                  <dd>じゃんたま 3人麻雀・チーム戦（1チーム3名）</dd>
-                </div>
-                <div>
-                  <dt>会　場</dt>
-                  <dd>雀魂（じゃんたま）／17LIVE配信</dd>
-                </div>
-                <div>
-                  <dt>主　催</dt>
-                  <dd>水野かずなり</dd>
-                </div>
-                <div>
-                  <dt>ハッシュタグ</dt>
-                  <dd><a href="https://x.com/hashtag/%E4%B8%89%E9%BA%BB%E3%82%AA%E3%83%AC%E3%83%B3%E3%82%B8%E6%9D%AF" target="_blank" rel="noopener noreferrer">#三麻オレンジ杯</a></dd>
-                </div>
-              </dl>
-            </div>
+          <dl class="overview card">
+            <div><dt>大会名</dt><dd>三麻オレンジ杯</dd></div>
+            <div><dt>形式</dt><dd>雀魂（じゃんたま）三人麻雀・3人1組のチーム戦</dd></div>
+            <div><dt>予選</dt><dd>2027年4月9日（金）0:00 〜 11日（日）23:59（丸3日間）</dd></div>
+            <div><dt>決勝</dt><dd><span class="nowrap">2027年4月17日（土）20:00</span> <span class="nowrap">開始予定</span></dd></div>
+            <div><dt>会場</dt><dd>雀魂アプリ内（大会IDは調整中）</dd></div>
+            <div><dt>参加方法</dt><dd>リーダー招待制</dd></div>
+            <div><dt>主催</dt><dd>水野かずなり</dd></div>
+            <div><dt>ハッシュタグ</dt><dd><a href="https://x.com/hashtag/%E4%B8%89%E9%BA%BB%E3%82%AA%E3%83%AC%E3%83%B3%E3%82%B8%E6%9D%AF" target="_blank" rel="noopener noreferrer">#三麻オレンジ杯</a></dd></div>
+          </dl>
+        </div>
 
-            <div class="cd" id="countdown" data-countdown="next-match" aria-live="polite">
-              <p class="cd__label">次の対局まで</p>
-              <p class="cd__sub" data-cd-sub>予選開始：2027年4月9日（金）0:00（Asia/Tokyo）</p>
-              <div class="cd__grid" data-cd-grid>
-                <div class="cd__unit"><span class="cd__num" data-cd="days">--</span><span class="cd__cap">DAYS</span></div>
-                <span class="cd__sep" aria-hidden="true">:</span>
-                <div class="cd__unit"><span class="cd__num" data-cd="hours">--</span><span class="cd__cap">HOURS</span></div>
-                <span class="cd__sep" aria-hidden="true">:</span>
-                <div class="cd__unit"><span class="cd__num" data-cd="mins">--</span><span class="cd__cap">MIN</span></div>
-                <span class="cd__sep" aria-hidden="true">:</span>
-                <div class="cd__unit"><span class="cd__num" data-cd="secs">--</span><span class="cd__cap">SEC</span></div>
+        <ol class="flow" aria-label="大会の流れ">
+          <li class="flow__item">
+            <p class="flow__step">STEP 01</p>
+            <h3>予選</h3>
+            <p class="flow__when">4/9（金）〜 4/11（日）</p>
+            <p>三人東風戦・自動マッチング。「連続5戦のベストスコア」の3名合計で競います。</p>
+          </li>
+          <li class="flow__arrow" aria-hidden="true"></li>
+          <li class="flow__item">
+            <p class="flow__step">STEP 02</p>
+            <h3>決勝進出</h3>
+            <p class="flow__when">上位3チーム</p>
+            <p>予選のチーム3名合計スコア上位3チームが決勝へ進出します。</p>
+          </li>
+          <li class="flow__arrow" aria-hidden="true"></li>
+          <li class="flow__item">
+            <p class="flow__step">STEP 03</p>
+            <h3>決勝</h3>
+            <p class="flow__when">4/17（土）20:00〜</p>
+            <p>三人南・3チーム総当たり3戦。3名合計スコアで優勝を決定します。</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== 3. HOW TO JOIN ===== -->
+    <section class="section section--tint" id="howto" aria-labelledby="howto-heading">
+      <div class="shell">
+        <header class="sect-head">
+          <p class="sect-head__en">HOW TO JOIN</p>
+          <h2 id="howto-heading">参加方法</h2>
+        </header>
+
+        <div class="howto card">
+          <p class="howto__badge">リーダー招待制</p>
+          <p class="howto__lead">本大会は<strong>リーダー招待制</strong>です。招待を受けたリーダーが、メンバー2名を誘ってチームを組みます。</p>
+          <ul class="howto__points">
+            <li>
+              <span class="howto__icon" aria-hidden="true">3</span>
+              <div><strong>1チーム3名</strong><span>リーダー1名＋メンバー2名</span></div>
+            </li>
+            <li>
+              <span class="howto__icon" aria-hidden="true">▶</span>
+              <div><strong>配信者が対象</strong><span>リーダー・メンバーともに配信活動をされている方が対象です</span></div>
+            </li>
+            <li>
+              <span class="howto__icon" aria-hidden="true">招</span>
+              <div><strong>リーダー招待制</strong><span>リーダーへの招待により参加チームが決まります</span></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 4. SCHEDULE（イチナナV麻雀リーグHPのスケジュール構成を踏襲） ===== -->
+    <section class="section" id="schedule" aria-labelledby="schedule-heading">
+      <div class="shell shell--narrow">
+        <header class="sect-head">
+          <p class="sect-head__en">SCHEDULE</p>
+          <h2 id="schedule-heading">スケジュール</h2>
+        </header>
+        <p class="sect-lead">予選は丸3日間、決勝は翌週土曜日に開催します。（時刻は日本時間）</p>
+
+        <ol class="schedule">
+          <li class="sched-item sched-item--opener" data-day="2027-04-09">
+            <div class="sched-item__day">
+              <span class="num">01</span>
+              <span class="unit">QUALIFY</span>
+            </div>
+            <div class="sched-item__body">
+              <h3>予選（三人東風戦）</h3>
+              <p class="sched-item__meta">4/9（金）0:00 〜 4/11（日）23:59<br class="sp-only">（丸3日間・自動マッチング）</p>
+              <div class="sched-item__tags">
+                <span class="tag tag--accent">開幕</span>
+                <span class="tag">丸3日間</span>
+                <span class="tag">自動マッチング</span>
+                <span class="tag">配信遅延不要</span>
               </div>
-              <p class="cd__done" data-cd-done hidden>対局中</p>
             </div>
-          </div>
-        </div>
+          </li>
+          <li class="sched-item sched-item--final" data-day="2027-04-17">
+            <div class="sched-item__day">
+              <span class="num">02</span>
+              <span class="unit">FINAL</span>
+            </div>
+            <div class="sched-item__body">
+              <h3>決勝（三人南・半荘戦）</h3>
+              <p class="sched-item__meta">4/17（土）20:00 開始予定<br class="sp-only">（予選上位3チームによる三人南 総当たり3戦）</p>
+              <div class="sched-item__tags">
+                <span class="tag tag--accent">決勝</span>
+                <span class="tag">20:00〜</span>
+                <span class="tag">総当たり3戦</span>
+                <span class="tag">5分遅延必須</span>
+              </div>
+            </div>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <section class="section" id="format" aria-labelledby="format-heading">
-      <div class="shell">
-        <div class="sect-head">
-          <div>
-            <div class="en">FORMAT</div>
-            <h2 id="format-heading">大会形式</h2>
-          </div>
-        </div>
-        <p class="sect-lead">規模はリーダー約33名、総勢約99名を想定しています。予選は4月9日（金）0:00〜11日（日）23:59の丸3日間、決勝は4月17日（土）20:00開始予定です。</p>
-
-        <div class="flow">
-          <article class="flow-card">
-            <p class="flow-card__num">STEP 01</p>
-            <h3>予選（三人東）</h3>
-            <p>4/9（金）〜11（日）の期間内自動マッチングで対局します。何回でも対局でき、各自の「連続5戦のベストスコア」の3名合計で順位を決定します。</p>
-          </article>
-          <article class="flow-card">
-            <p class="flow-card__num">STEP 02</p>
-            <h3>進出</h3>
-            <p>予選を勝ち抜いた上位3チームが決勝へ進出します。</p>
-          </article>
-          <article class="flow-card">
-            <p class="flow-card__num">STEP 03</p>
-            <h3>決勝（三人南）</h3>
-            <p>4/17（土）20:00開始予定。3チーム総当たり3戦（1人1戦ずつ全員出場）を行い、3名の合計スコアで優勝を決定します。実況解説は主催の水野かずなりが担当します。</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="prize" aria-labelledby="prize-heading">
-      <div class="shell">
-        <div class="sect-head">
-          <div>
-            <div class="en">PRIZE &amp; GUEST</div>
-            <h2 id="prize-heading">賞品・ゲスト</h2>
-          </div>
-        </div>
-        <div class="prize-grid">
-          <article class="prize-card">
-            <h3>大会賞品</h3>
-            <p><strong>優勝チーム</strong>：Amazonギフト券 30,000円分（10,000円分×3名）<br><strong>準優勝チーム</strong>：スイーツカタログ 9,000円相当（3,000円相当×3名）<br><strong>最多点数賞</strong>：オレンジギフト 3,000円相当</p>
-          </article>
-          <article class="prize-card">
-            <h3>ゲスト</h3>
-            <p>Coming Soon</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="rules" aria-labelledby="rules-heading">
-      <div class="shell">
-        <div class="sect-head">
-          <div>
-            <div class="en">RULES</div>
-            <h2 id="rules-heading">大会ルール</h2>
-          </div>
-        </div>
-        <div class="rules-grid">
-          <article class="rule-card">
-            <div class="rule-card__num">01</div>
-            <h3>チーム編成</h3>
-            <p>1チーム3名（リーダー1名＋メンバー2名）。リーダー招待制でエントリーします。</p>
-          </article>
-          <article class="rule-card">
-            <div class="rule-card__num">02</div>
-            <h3>対局ルール</h3>
-            <p>雀魂の三人麻雀（2026雀魂双聖戦ルール基準）。予選は三人東、決勝は三人南で実施します。</p>
-          </article>
-          <article class="rule-card">
-            <div class="rule-card__num">03</div>
-            <h3>進行</h3>
-            <p>予選は連続5戦ベストスコアの3名合計。決勝は3チーム総当たり3戦（1人1戦ずつ全員出場）の3名合計で決定します。</p>
-          </article>
-          <article class="rule-card">
-            <div class="rule-card__num">04</div>
-            <h3>配信と応援</h3>
-            <p>かずなり公式配信はイチナナ・YouTubeの同時配信を予定しています。温かい応援をお願いします。</p>
-          </article>
-        </div>
-
-        <div class="washi rules-table-wrap">
-          <table class="rules-table">
-            <tbody>
-              <tr>
-                <th scope="row">試合会場</th>
-                <td>雀魂アプリ内　／　大会IDは<span class="badge-temp">調整中</span></td>
-              </tr>
-              <tr>
-                <th scope="row">ルール詳細</th>
-                <td>
-                  <p class="rules-note-lead">2026雀魂双聖戦（8月開催）の競技ルールを基準に設定しています。予選・決勝ともにチーム3名の合計スコアで順位を決定します。</p>
-                  <ul class="rules-detail-list">
-                    <li><strong>共通設定</strong>：1卓3人 ／ 長考時間 5+20秒 ／ 35,000点持ち・40,000点返し ／ ウマ +15・0・−15 ／ 赤ドラ2枚 ／ 卓内同点は起家優先 ／ 席順・親決めはゲーム側決定</li>
-                    <li><strong>予選（三人東）</strong>：三人東風戦（自動マッチング） ／ 期間中何回でも対局可・「連続5戦のベストスコア」を採用（3名合計） ／ トビ終了あり ／ オーラス親トップ時は自動あがりやめ・テンパイやめ</li>
-                    <li><strong>決勝（三人南）</strong>：三人南（半荘戦） ／ 3チーム総当たり3戦（1人1戦ずつ全員必ず1回出場・3名合計） ／ トビ終了なし ／ オーラス親トップ時のあがりやめ・テンパイやめなし</li>
-                    <li><strong>チーム同点時の優先順位（予選・決勝共通）</strong>：① 1位獲得回数が多いチーム → ② 個人最高スコアが高いチーム</li>
-                  </ul>
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">進行ペース</th>
-                <td>予選：2027年4月9日（金）0:00 〜 11日（日）23:59（丸3日間・自動マッチング） ／ 決勝：2027年4月17日（土）20:00開始予定（3チーム総当たり3戦・1人1戦ずつ出場）。</td>
-              </tr>
-              <tr>
-                <th scope="row">配信時の注意</th>
-                <td>対局配信は推奨（必須ではありません）。個人配信の遅延は、<strong>予選は遅延不要</strong>、<strong>決勝は5分（300秒）以上の遅延必須</strong>とします。配信していただいた方は、コアタイムの運営配信（運営視点）でもご紹介予定です。</td>
-              </tr>
-              <tr>
-                <th scope="row">注意事項</th>
-                <td>
-                  <p class="rules-note-lead">本大会は、楽しく戦うことを最優先としています。視聴者の皆さま・参加者の皆さまには、この目的を妨げる以下の行為をご遠慮ください。</p>
-                  <ul class="rules-detail-list">
-                    <li>他者の打牌への批判</li>
-                    <li>煽り行為</li>
-                    <li>参加者・視聴者への誹謗中傷（配信コメント・SNSを問わず）</li>
-                    <li>談合・八百長・通し（サイン）などの不正行為</li>
-                    <li>対局中に他者から助言を受ける行為、他家の配信を見ながら打つ行為（ゴースティング）</li>
-                    <li>その他、運営が不適切と判断する行為</li>
-                  </ul>
-                  <p class="rules-note-lead">違反があった場合は、運営の判断により注意などの対応を行うことがあります。</p>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="teams" aria-labelledby="teams-heading">
-      <div class="shell">
-        <div class="sect-head">
-          <div>
-            <div class="en">TEAMS</div>
-            <h2 id="teams-heading">出場チーム</h2>
-          </div>
-        </div>
-        <div class="washi placeholder-card">
-          <p class="results-empty-state__badge"><span class="ribbon">COMING SOON</span></p>
-          <p class="placeholder-card__title">出場チーム 順次公開予定</p>
-          <p class="placeholder-card__hint">出場チーム名・メンバー・紹介文は、確定しだいこちらに掲載します。</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="results" aria-labelledby="results-heading">
-      <div class="shell">
-        <div class="sect-head">
-          <div>
-            <div class="en">RESULTS</div>
-            <h2 id="results-heading">リザルト</h2>
-          </div>
-        </div>
+    <!-- ===== 5. RESULTS（イチナナV麻雀リーグHPのリザルト構成＋data/results.json） ===== -->
+    <section class="section section--tint" id="results" aria-labelledby="results-heading">
+      <div class="shell shell--narrow">
+        <header class="sect-head">
+          <p class="sect-head__en">RESULTS</p>
+          <h2 id="results-heading">大会結果</h2>
+        </header>
         <p class="sect-lead">チームランキング・個人スコア TOP3・最高スコア TOP3 を、開幕後に掲載します。</p>
         <p class="results-sample-banner" data-sample-banner hidden>※これはお試し表示です（サンプルデータ）</p>
         <p class="results-caption note">対局結果は data/results.json をもとに集計します（開幕後に更新）。</p>
@@ -401,20 +339,165 @@
         </article>
       </div>
     </section>
+
+    <!-- ===== 6. TEAMS（data/teams.json から生成） ===== -->
+    <section class="section" id="teams" aria-labelledby="teams-heading">
+      <div class="shell">
+        <header class="sect-head">
+          <p class="sect-head__en">TEAMS</p>
+          <h2 id="teams-heading">チーム紹介</h2>
+        </header>
+        <p class="sect-lead">出場チームは、確定しだいこちらでご紹介します。</p>
+        <p class="sample-banner" data-teams-sample hidden>※現在はサンプル表示です（チーム名・メンバーは仮のものです）</p>
+        <div class="teams" data-teams>
+          <noscript><p class="sect-lead">チーム紹介の表示にはJavaScriptが必要です。</p></noscript>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 7. PRIZE ===== -->
+    <section class="section section--tint" id="prize" aria-labelledby="prize-heading">
+      <div class="shell">
+        <header class="sect-head">
+          <p class="sect-head__en">PRIZE</p>
+          <h2 id="prize-heading">賞品</h2>
+        </header>
+        <div class="prizes">
+          <article class="prize-card prize-card--1">
+            <p class="prize-card__rank"><span>優勝</span></p>
+            <h3>優勝チーム</h3>
+            <p class="prize-card__item">Amazonギフト券</p>
+            <p class="prize-card__amount"><span class="num">30,000</span>円分</p>
+            <p class="prize-card__each">10,000円分 × 3名</p>
+          </article>
+          <article class="prize-card prize-card--2">
+            <p class="prize-card__rank"><span>準優勝</span></p>
+            <h3>準優勝チーム</h3>
+            <p class="prize-card__item">スイーツカタログ</p>
+            <p class="prize-card__amount"><span class="num">9,000</span>円相当</p>
+            <p class="prize-card__each">3,000円相当 × 3名</p>
+          </article>
+          <article class="prize-card prize-card--sp">
+            <p class="prize-card__rank"><span>特別賞</span></p>
+            <h3>最多点数賞</h3>
+            <p class="prize-card__item">オレンジギフト</p>
+            <p class="prize-card__amount"><span class="num">3,000</span>円相当</p>
+            <p class="prize-card__each">&nbsp;</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 8. RULES ===== -->
+    <section class="section" id="rules" aria-labelledby="rules-heading">
+      <div class="shell shell--narrow">
+        <header class="sect-head">
+          <p class="sect-head__en">RULES</p>
+          <h2 id="rules-heading">大会ルール</h2>
+        </header>
+        <p class="sect-lead">2026雀魂双聖戦の競技ルールを基準としています。予選・決勝ともに<strong>チーム3名の合計スコア</strong>で順位を決定します。</p>
+
+        <div class="rule-block card">
+          <h3 class="rule-block__title"><span class="rule-block__label">COMMON</span>共通設定</h3>
+          <dl class="spec">
+            <div><dt>会場</dt><dd>雀魂アプリ内（大会IDは<span class="badge-temp">調整中</span>）</dd></div>
+            <div><dt>形式</dt><dd>1卓3人（三人麻雀）</dd></div>
+            <div><dt>長考時間</dt><dd>5+20秒</dd></div>
+            <div><dt>持ち点・返し点</dt><dd>35,000点持ち・40,000点返し</dd></div>
+            <div><dt>ウマ</dt><dd>+15 / 0 / −15</dd></div>
+            <div><dt>赤ドラ</dt><dd>2枚</dd></div>
+            <div><dt>卓内同点</dt><dd>起家優先</dd></div>
+            <div><dt>席順・親決め</dt><dd>ゲーム側で決定</dd></div>
+          </dl>
+        </div>
+
+        <div class="rule-tabs" data-tabs>
+          <div class="rule-tabs__list" role="tablist" aria-label="予選・決勝のルール切り替え">
+            <button class="rule-tabs__tab" type="button" role="tab" id="tab-qual" aria-controls="panel-qual" aria-selected="true">予選<span>三人東風戦</span></button>
+            <button class="rule-tabs__tab" type="button" role="tab" id="tab-final" aria-controls="panel-final" aria-selected="false" tabindex="-1">決勝<span>三人南・半荘戦</span></button>
+          </div>
+          <div class="rule-tabs__panel card" role="tabpanel" id="panel-qual" aria-labelledby="tab-qual" tabindex="0">
+            <p class="rule-tabs__when">2027年4月9日（金）0:00 〜 11日（日）23:59</p>
+            <ul class="check-list">
+              <li>期間内の<strong>自動マッチング</strong>で対局します</li>
+              <li>期間中は<strong>何回でも対局可能</strong>です</li>
+              <li>各自の「<strong>連続5戦のベストスコア</strong>」を採用します</li>
+              <li>チーム3名の合計スコア<strong>上位3チーム</strong>が決勝進出です</li>
+              <li>トビ終了<strong>あり</strong></li>
+              <li>オーラス親トップ時は<strong>自動あがりやめ・テンパイやめ</strong></li>
+            </ul>
+          </div>
+          <div class="rule-tabs__panel card" role="tabpanel" id="panel-final" aria-labelledby="tab-final" tabindex="0">
+            <p class="rule-tabs__when">2027年4月17日（土）20:00 開始予定</p>
+            <ul class="check-list">
+              <li>予選上位3チームによる<strong>総当たり3戦</strong>です</li>
+              <li><strong>1人1戦ずつ、全員必ず1回出場</strong>します</li>
+              <li>チーム3名の合計スコアで<strong>優勝を決定</strong>します</li>
+              <li>トビ終了<strong>なし</strong></li>
+              <li>オーラス親トップ時の<strong>あがりやめ・テンパイやめなし</strong></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="rule-block card">
+          <h3 class="rule-block__title"><span class="rule-block__label">TIE BREAK</span>チーム同点時の優先順位<span class="rule-block__note">予選・決勝共通</span></h3>
+          <ol class="rank-list">
+            <li><span>1</span>1位獲得回数が多いチーム</li>
+            <li><span>2</span>個人最高スコアが高いチーム</li>
+          </ol>
+        </div>
+
+        <div class="rule-block card">
+          <h3 class="rule-block__title"><span class="rule-block__label">STREAMING</span>配信について</h3>
+          <ul class="check-list">
+            <li>対局の配信は<strong>推奨</strong>しています（必須ではありません）</li>
+            <li><strong>予選</strong>：配信の遅延は<strong>不要</strong>です</li>
+            <li><strong>決勝</strong>：配信に<strong>5分（300秒）以上の遅延設定が必須</strong>です</li>
+            <li><strong>かずなり公式配信</strong>：イチナナ（17LIVE）・YouTubeの同時配信を予定しています</li>
+          </ul>
+        </div>
+
+        <div class="rule-block card rule-block--notice">
+          <h3 class="rule-block__title"><span class="rule-block__label">NOTICE</span>注意事項</h3>
+          <p class="rule-block__lead">本大会は、楽しく戦うことを最優先としています。視聴者の皆さま・参加者の皆さまには、この目的を妨げる以下の行為をご遠慮ください。</p>
+          <ul class="ng-list">
+            <li>他者の打牌への批判</li>
+            <li>煽り行為</li>
+            <li>参加者・視聴者への誹謗中傷（配信コメント・SNSを問わず）</li>
+            <li>談合・八百長・通し（サイン）などの不正行為</li>
+            <li>対局中に他者から助言を受ける行為、他家の配信を見ながら打つ行為（ゴースティング）</li>
+            <li>その他、運営が不適切と判断する行為</li>
+          </ul>
+          <p class="rule-block__lead">違反があった場合は、運営の判断により注意などの対応を行うことがあります。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 9. STAFF（data/staff.json から生成） ===== -->
+    <section class="section section--tint" id="staff" aria-labelledby="staff-heading">
+      <div class="shell">
+        <header class="sect-head">
+          <p class="sect-head__en">CAST &amp; STAFF</p>
+          <h2 id="staff-heading">実況・運営</h2>
+        </header>
+        <div class="staff" data-staff></div>
+      </div>
+    </section>
   </main>
 
+  <!-- ===== 10. FOOTER ===== -->
   <footer class="ftr">
     <div class="shell">
       <p class="ftr__title">三麻オレンジ杯</p>
+      <p class="ftr__en">SANMA ORANGE CUP</p>
       <p class="ftr__meta">
         <span>主催 水野かずなり</span>
-        <span>#三麻オレンジ杯</span>
+        <a href="https://x.com/hashtag/%E4%B8%89%E9%BA%BB%E3%82%AA%E3%83%AC%E3%83%B3%E3%82%B8%E6%9D%AF" target="_blank" rel="noopener noreferrer">#三麻オレンジ杯</a>
       </p>
-      <a class="ftr__top" href="#top">BACK TO TOP</a>
+      <a class="ftr__top" href="#top" data-nav>BACK TO TOP</a>
     </div>
   </footer>
 
-  <script src="js/config.js"></script>
-  <script src="js/main.js" defer></script>
+  <script src="js/renewal.js" defer></script>
 </body>
 </html>

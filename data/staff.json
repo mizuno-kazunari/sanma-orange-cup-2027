@@ -1,0 +1,22 @@
+{
+  "_note": "実況・運営・ゲストのデータ。staff に1人ずつ追加するとカードが増えます。image は画像のパス（例: images/staff/kazunari.png）。ファイルがない・空欄のときはシルエット表示になります。comingSoon: true にすると Coming Soon カードになります。links は x / youtube / live17 が使えます。",
+  "staff": [
+    {
+      "role": "実況解説・主催",
+      "name": "水野かずなり",
+      "image": "images/staff/kazunari.png",
+      "profile": "イチナナVのカリスマ雀士。イチナナV麻雀リーグに所属する雀魂配信者。本大会の主催・実況解説を担当します。",
+      "links": {
+        "x": "https://x.com/mizunokazunari",
+        "youtube": "https://www.youtube.com/@OrangeGlasses",
+        "live17": "https://17.live/ja/profile/r/2182032"
+      }
+    },
+    {
+      "role": "ゲスト",
+      "name": "Coming Soon",
+      "comingSoon": true,
+      "profile": "ゲストは決まりしだいお知らせします。"
+    }
+  ]
+}

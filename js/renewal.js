@@ -1,0 +1,395 @@
+/* 三麻オレンジ杯 — リニューアル版スクリプト
+ * - ヘッダーのショートカットナビ（スムーズスクロール）とスマホ用メニュー
+ * - 開幕カウントダウン（2027-04-09T00:00:00+09:00）
+ * - 大会結果: data/results.json
+ * - チーム紹介: data/teams.json ／ 実況・運営: data/staff.json
+ * - 大会ルールの予選／決勝タブ
+ */
+(function () {
+  "use strict";
+
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function escapeHtml(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  // —— Mobile drawer ——
+  var burger = document.querySelector(".hdr__burger");
+  var drawer = document.getElementById("drawer");
+  var backdrop = document.querySelector("[data-drawer-close]");
+
+  function setDrawer(open) {
+    if (!burger || !drawer) return;
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+    burger.setAttribute("aria-label", open ? "メニューを閉じる" : "メニューを開く");
+    drawer.hidden = !open;
+    if (backdrop) backdrop.hidden = !open;
+    document.body.classList.toggle("is-menu-open", open);
+  }
+
+  if (burger && drawer) {
+    burger.addEventListener("click", function () {
+      setDrawer(burger.getAttribute("aria-expanded") !== "true");
+    });
+  }
+  if (backdrop) backdrop.addEventListener("click", function () { setDrawer(false); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") setDrawer(false);
+  });
+  window.addEventListener("resize", function () {
+    if (window.innerWidth >= 1024) setDrawer(false);
+  });
+
+  // —— Shortcut nav: smooth scroll to section ——
+  document.querySelectorAll('a[data-nav][href^="#"], a[href^="#"]').forEach(function (link) {
+    link.addEventListener("click", function (e) {
+      var id = (link.getAttribute("href") || "").slice(1);
+      var target = id ? document.getElementById(id) : null;
+      if (!target) return;
+      e.preventDefault();
+      setDrawer(false);
+      var header = document.getElementById("site-header");
+      var offset = (header ? header.offsetHeight : 0) + 12;
+      var top = id === "top" ? 0 : target.getBoundingClientRect().top + window.pageYOffset - offset;
+      window.scrollTo({ top: Math.max(0, top), behavior: reduceMotion ? "auto" : "smooth" });
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState(null, "", "#" + id);
+      }
+    });
+  });
+
+  // —— Active nav state ——
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll(".hdr__nav a[href^='#']"));
+  var sections = navLinks
+    .map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); })
+    .filter(Boolean);
+
+  function updateActiveNav() {
+    var header = document.getElementById("site-header");
+    var y = window.scrollY + (header ? header.offsetHeight : 0) + 40;
+    var current = "";
+    sections.forEach(function (sec) {
+      if (sec.offsetTop <= y) current = sec.id;
+    });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4 && sections.length) {
+      current = sections[sections.length - 1].id;
+    }
+    navLinks.forEach(function (a) {
+      a.classList.toggle("is-active", a.getAttribute("href") === "#" + current);
+    });
+  }
+  window.addEventListener("scroll", updateActiveNav, { passive: true });
+  window.addEventListener("resize", updateActiveNav);
+  updateActiveNav();
+
+  // —— Countdown (開幕) ——
+  var EVENT_END_ISO = "2027-04-17T23:59:59+09:00";
+  var countdownRoots = Array.prototype.slice.call(document.querySelectorAll("[data-countdown]"));
+
+  if (countdownRoots.length) {
+    var pad = function (n) { return String(n).padStart(2, "0"); };
+
+    var showStatus = function (root, text) {
+      var grid = root.querySelector("[data-cd-grid]");
+      var done = root.querySelector("[data-cd-done]");
+      var label = root.querySelector(".cd__label");
+      var sub = root.querySelector(".cd__sub");
+      if (grid) grid.hidden = true;
+      if (label) label.hidden = true;
+      if (sub) sub.hidden = true;
+      if (done) { done.hidden = false; done.textContent = text; }
+      root.classList.add("is-live");
+    };
+
+    var tickKickoff = function (root, now) {
+      var target = new Date(root.getAttribute("data-target") || "2027-04-09T00:00:00+09:00").getTime();
+      var end = new Date(EVENT_END_ISO).getTime();
+      if (now >= end) { showStatus(root, "大会終了"); return true; }
+      var diff = target - now;
+      if (diff <= 0) { showStatus(root, "大会期間中"); return false; }
+      var set = function (key, val) {
+        var el = root.querySelector('[data-cd="' + key + '"]');
+        if (el) el.textContent = pad(val);
+      };
+      set("days", Math.floor(diff / 86400000));
+      set("hours", Math.floor((diff % 86400000) / 3600000));
+      set("mins", Math.floor((diff % 3600000) / 60000));
+      set("secs", Math.floor((diff % 60000) / 1000));
+      return false;
+    };
+
+    var tickAll = function () {
+      var now = Date.now();
+      var allDone = true;
+      countdownRoots.forEach(function (root) { if (!tickKickoff(root, now)) allDone = false; });
+      return allDone;
+    };
+    tickAll();
+    var timer = setInterval(function () { if (tickAll()) clearInterval(timer); }, 1000);
+  }
+
+  // —— Rule tabs ——
+  var tabsRoot = document.querySelector("[data-tabs]");
+  if (tabsRoot) {
+    var tabs = Array.prototype.slice.call(tabsRoot.querySelectorAll('[role="tab"]'));
+    var selectTab = function (tab, focus) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute("aria-selected", on ? "true" : "false");
+        t.tabIndex = on ? 0 : -1;
+        var panel = document.getElementById(t.getAttribute("aria-controls"));
+        if (panel) panel.hidden = !on;
+      });
+      if (focus) tab.focus();
+    };
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener("click", function () { selectTab(tab, false); });
+      tab.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+          e.preventDefault();
+          var next = e.key === "ArrowRight" ? (i + 1) % tabs.length : (i - 1 + tabs.length) % tabs.length;
+          selectTab(tabs[next], true);
+        }
+      });
+    });
+    var initial = tabs.filter(function (t) { return t.getAttribute("aria-selected") === "true"; })[0] || tabs[0];
+    if (initial) selectTab(initial, false);
+  }
+
+  // —— Placeholders ——
+  var SILHOUETTE = '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="23" r="12" fill="currentColor"/><path d="M10 60c1.5-13 11-20 22-20s20.5 7 22 20z" fill="currentColor"/></svg>';
+  var TEAM_MARK = '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="35" r="20" fill="currentColor"/><path d="M32 15c2-6 8-8 13-7-2 5-7 8-13 7z" fill="currentColor"/></svg>';
+
+  function placeholder(kind) {
+    return '<span class="ph' + (kind === "team" ? " ph--team" : "") + '">' + (kind === "team" ? TEAM_MARK : SILHOUETTE) + "</span>";
+  }
+
+  function imageOrPlaceholder(src, alt, kind) {
+    if (!src) return placeholder(kind);
+    return '<img src="' + escapeHtml(src) + '" alt="' + escapeHtml(alt || "") + '" data-fallback="' + (kind || "person") + '">';
+  }
+
+  // 画像ファイルがないときはシルエット／プレースホルダーに切り替える
+  document.addEventListener("error", function (e) {
+    var img = e.target;
+    if (!img || img.tagName !== "IMG" || !img.hasAttribute("data-fallback")) return;
+    var wrap = document.createElement("span");
+    wrap.innerHTML = placeholder(img.getAttribute("data-fallback"));
+    if (wrap.firstChild && img.parentNode) img.parentNode.replaceChild(wrap.firstChild, img);
+  }, true);
+
+  var SNS_LABELS = { x: "X", youtube: "YouTube", live17: "17LIVE" };
+  function snsLinks(links) {
+    if (!links) return "";
+    var items = Object.keys(SNS_LABELS).filter(function (k) { return links[k]; }).map(function (k) {
+      return '<a href="' + escapeHtml(links[k]) + '" target="_blank" rel="noopener noreferrer">' + SNS_LABELS[k] + "</a>";
+    });
+    return items.length ? '<div class="sns">' + items.join("") + "</div>" : "";
+  }
+
+  function loadJson(path) {
+    return fetch(path, { cache: "no-store" }).then(function (res) {
+      if (!res.ok) throw new Error(path + " " + res.status);
+      return res.json();
+    });
+  }
+
+  // —— Teams ——
+  function renderTeams(data) {
+    var root = document.querySelector("[data-teams]");
+    if (!root) return;
+    var teams = (data && data.teams) || [];
+    var banner = document.querySelector("[data-teams-sample]");
+    if (banner) banner.hidden = !(data && data.sample);
+    if (!teams.length) {
+      root.innerHTML = '<p class="sect-lead">出場チームは順次公開予定です。</p>';
+      return;
+    }
+    root.classList.toggle("teams--single", teams.length === 1);
+    root.innerHTML = teams.map(function (team, i) {
+      var sample = !!(data && data.sample);
+      var badge = sample ? "SAMPLE" : "TEAM " + String(i + 1).padStart(2, "0");
+      var members = (team.members || []).map(function (m) {
+        var leader = m.role === "リーダー";
+        return (
+          '<li class="member' + (leader ? " member--leader" : "") + '">' +
+          '<div class="member__photo">' + imageOrPlaceholder(m.image, m.name, "person") + "</div>" +
+          '<div class="member__info">' +
+          (m.role ? '<span class="member__role">' + escapeHtml(m.role) + "</span>" : "") +
+          '<p class="member__name">' + escapeHtml(m.name) + "</p>" +
+          snsLinks(m.links) +
+          "</div></li>"
+        );
+      }).join("");
+      return (
+        '<article class="team-card">' +
+        '<span class="team-card__badge' + (sample ? " team-card__badge--sample" : "") + '">' + badge + "</span>" +
+        '<div class="team-card__head">' +
+        '<div class="team-card__logo">' + imageOrPlaceholder(team.logo, team.name ? team.name + " チームロゴ" : "", "team") + "</div>" +
+        '<div class="team-card__titles">' +
+        '<h3 class="team-card__name">' + escapeHtml(team.name) + "</h3>" +
+        (team.sub ? '<p class="team-card__sub">' + escapeHtml(team.sub) + "</p>" : "") +
+        "</div></div>" +
+        '<ul class="members">' + members + "</ul>" +
+        "</article>"
+      );
+    }).join("");
+  }
+
+  if (document.querySelector("[data-teams]")) {
+    loadJson("data/teams.json").then(renderTeams).catch(function () {
+      var root = document.querySelector("[data-teams]");
+      if (root) root.innerHTML = '<p class="sect-lead">出場チームは順次公開予定です。</p>';
+    });
+  }
+
+  // —— Staff ——
+  function renderStaff(data) {
+    var root = document.querySelector("[data-staff]");
+    if (!root) return;
+    var list = (data && data.staff) || [];
+    root.innerHTML = list.map(function (p) {
+      var soon = !!p.comingSoon;
+      return (
+        '<article class="staff-card' + (soon ? " staff-card--soon" : "") + '">' +
+        '<div class="staff-card__photo">' + (soon ? placeholder("person") : imageOrPlaceholder(p.image, p.name, "person")) + "</div>" +
+        '<div class="staff-card__body">' +
+        (p.role ? '<p class="staff-card__role">' + escapeHtml(p.role) + "</p>" : "") +
+        '<h3 class="staff-card__name">' + escapeHtml(p.name) + "</h3>" +
+        (p.profile ? '<p class="staff-card__profile">' + escapeHtml(p.profile) + "</p>" : "") +
+        snsLinks(p.links) +
+        "</div></article>"
+      );
+    }).join("");
+  }
+
+  if (document.querySelector("[data-staff]")) {
+    loadJson("data/staff.json").then(renderStaff).catch(function () {});
+  }
+
+  // —— Results: data/results.json ——
+  function formatScore(score) {
+    if (score == null || score === "") return "—";
+    var n = Number(score);
+    if (Number.isNaN(n)) return escapeHtml(score);
+    var sign = n > 0 ? "+" : "";
+    return sign + n.toLocaleString("ja-JP");
+  }
+
+  function showEmpty(container) {
+    if (!container) return;
+    var empty = container.querySelector("[data-empty-state]");
+    var filled = container.querySelector("[data-filled-state]");
+    if (empty) empty.hidden = false;
+    if (filled) filled.hidden = true;
+  }
+
+  function showFilled(container) {
+    if (!container) return;
+    var empty = container.querySelector("[data-empty-state]");
+    var filled = container.querySelector("[data-filled-state]");
+    if (empty) empty.hidden = true;
+    if (filled) filled.hidden = false;
+  }
+
+  function teamLabel(name, id) {
+    var img = id ? '<img class="team-logo" src="images/teams/team-' + escapeHtml(id) + '.png" alt="" width="32" height="32" data-fallback="team">' : "";
+    return '<span class="team-label">' + img + "<span>" + escapeHtml(name) + "</span></span>";
+  }
+
+  function renderTeamRanking(data) {
+    var container = document.querySelector('[data-results="teamRanking"]');
+    if (!container) return;
+    var rows = (data && data.teamRanking) || [];
+    var ready = data && data.updatedAt && rows.length && rows.some(function (r) { return r.score != null; });
+    if (!ready) { showEmpty(container); return; }
+    var tbody = container.querySelector('[data-results-body="teamRanking"]');
+    if (!tbody) return;
+    tbody.innerHTML = rows.slice().sort(function (a, b) { return (a.rank || 99) - (b.rank || 99); }).map(function (row) {
+      var rankClass = "rank" + (row.rank === 1 ? " rank--1" : "");
+      return (
+        "<tr>" +
+        '<td class="' + rankClass + '">' + escapeHtml(row.rank) + "</td>" +
+        '<td class="name-cell">' + teamLabel(row.name, row.teamId) + "</td>" +
+        '<td class="score">' + formatScore(row.score) + "</td>" +
+        '<td class="games">' + escapeHtml(row.games != null ? row.games : "—") + "</td>" +
+        "</tr>"
+      );
+    }).join("");
+    showFilled(container);
+  }
+
+  function renderPlayerScores(data) {
+    var container = document.querySelector('[data-results="playerScores"]');
+    if (!container) return;
+    var rows = (data && data.playerScores) || [];
+    var ready = data && data.updatedAt && rows.length && rows.some(function (r) { return r.name; });
+    if (!ready) { showEmpty(container); return; }
+    var tbody = container.querySelector('[data-results-body="playerScores"]');
+    if (!tbody) return;
+    tbody.innerHTML = rows.slice().sort(function (a, b) { return (a.rank || 99) - (b.rank || 99); }).map(function (row) {
+      var rankClass = "rank" + (row.rank === 1 ? " rank--1" : "");
+      return (
+        "<tr>" +
+        '<td class="' + rankClass + '">' + escapeHtml(row.rank) + "</td>" +
+        '<td class="name-cell">' + escapeHtml(row.name) + "</td>" +
+        '<td class="team-cell">' + teamLabel(row.team, row.teamId) + "</td>" +
+        '<td class="score">' + formatScore(row.score) + "</td>" +
+        '<td class="games">' + escapeHtml(row.games != null ? row.games : "—") + "</td>" +
+        "</tr>"
+      );
+    }).join("");
+    showFilled(container);
+  }
+
+  function renderTopScores(data) {
+    var container = document.querySelector('[data-results="topScores"]');
+    if (!container) return;
+    var rows = (data && data.topScores) || [];
+    var ready = data && data.updatedAt && rows.length && rows.some(function (r) { return r.name; });
+    if (!ready) { showEmpty(container); return; }
+    var list = container.querySelector('[data-results-body="topScores"]');
+    if (!list) return;
+    list.innerHTML = rows.slice().sort(function (a, b) { return (a.rank || 99) - (b.rank || 99); }).slice(0, 3).map(function (row) {
+      var metaParts = [];
+      if (row.date) metaParts.push(escapeHtml(row.date));
+      if (row.note) metaParts.push(escapeHtml(row.note));
+      var meta = metaParts.length ? '<p class="top-score-card__meta">' + metaParts.join(" ／ ") + "</p>" : "";
+      return (
+        '<li class="top-score-card top-score-card--' + escapeHtml(row.rank) + '">' +
+        '<span class="top-score-card__rank">TOP ' + escapeHtml(row.rank) + "</span>" +
+        '<p class="top-score-card__score">' + formatScore(row.score) + "</p>" +
+        '<p class="top-score-card__name">' + escapeHtml(row.name) + "</p>" +
+        '<p class="top-score-card__team">' + teamLabel(row.team, row.teamId) + "</p>" +
+        meta +
+        "</li>"
+      );
+    }).join("");
+    showFilled(container);
+  }
+
+  function applyResults(data) {
+    var on = !!(data && data.sample);
+    document.querySelectorAll("[data-sample-banner]").forEach(function (el) { el.hidden = !on; });
+    if (!data || data.updatedAt == null) {
+      showEmpty(document.querySelector('[data-results="teamRanking"]'));
+      showEmpty(document.querySelector('[data-results="playerScores"]'));
+      showEmpty(document.querySelector('[data-results="topScores"]'));
+      return;
+    }
+    renderTeamRanking(data);
+    renderPlayerScores(data);
+    renderTopScores(data);
+  }
+
+  loadJson("data/results.json").then(applyResults).catch(function () {
+    showEmpty(document.querySelector('[data-results="teamRanking"]'));
+    showEmpty(document.querySelector('[data-results="playerScores"]'));
+    showEmpty(document.querySelector('[data-results="topScores"]'));
+  });
+})();

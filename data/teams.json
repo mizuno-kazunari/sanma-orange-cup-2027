@@ -1,0 +1,36 @@
+{
+  "_note": "出場チームのデータ。teams に1チームずつ追加すると、HPの「チーム紹介」にカードが増えます。sample: true のあいだは「サンプル表示」の案内が出ます。正式なチームを載せたら false にしてください。画像は images/teams/ などに置き、パスを書きます。空欄ならプレースホルダー表示になります。",
+  "sample": true,
+  "teams": [
+    {
+      "id": "sample-01",
+      "name": "チーム（仮）",
+      "sub": "SAMPLE TEAM",
+      "logo": "",
+      "members": [
+        {
+          "role": "リーダー",
+          "name": "水野かずなり",
+          "image": "",
+          "links": {
+            "x": "https://x.com/mizunokazunari",
+            "youtube": "https://www.youtube.com/@OrangeGlasses",
+            "live17": "https://17.live/ja/profile/r/2182032"
+          }
+        },
+        {
+          "role": "メンバー",
+          "name": "メンバー（仮）",
+          "image": "",
+          "links": {}
+        },
+        {
+          "role": "メンバー",
+          "name": "メンバー（仮）",
+          "image": "",
+          "links": {}
+        }
+      ]
+    }
+  ]
+}
