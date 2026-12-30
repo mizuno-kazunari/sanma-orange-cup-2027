@@ -91,18 +91,10 @@
       </div>
 
       <div class="block">
-        <h2>DM文面 <span class="tag">① 丁寧め</span></h2>
+        <h2>DM文面</h2>
         <div class="row">
-          <textarea id="dm1" rows="7" readonly></textarea>
+          <textarea id="dm1" rows="13" readonly></textarea>
           <button type="button" class="copy" data-target="dm1">コピー</button>
-        </div>
-      </div>
-
-      <div class="block">
-        <h2>DM文面 <span class="tag">② フランクめ</span></h2>
-        <div class="row">
-          <textarea id="dm2" rows="6" readonly></textarea>
-          <button type="button" class="copy" data-target="dm2">コピー</button>
         </div>
       </div>
       <p class="hint">DMには、お手紙画像（ogp.png）を一緒に添付すると、リンクプレビューと同じ見た目になります。</p>
@@ -120,14 +112,12 @@
       var nameEl = document.getElementById("name");
       var urlEl = document.getElementById("url");
       var dm1El = document.getElementById("dm1");
-      var dm2El = document.getElementById("dm2");
       var toPreview = document.getElementById("toPreview");
       var openLink = document.getElementById("openLink");
 
       function build() {
         var name = nameEl.value.replace(/[\u0000-\u001F\u007F]/g, "").trim();
         var url = name ? INVITE_BASE_URL + "?to=" + encodeURIComponent(name) : INVITE_BASE_URL;
-        var callFormal = name ? name + "様" : "リーダー候補のみなさま";
         var callCasual = name ? name + "さん" : "リーダー候補のみなさま";
 
         urlEl.value = url;
@@ -135,16 +125,14 @@
         openLink.href = name ? "./?to=" + encodeURIComponent(name) : "./";
 
         dm1El.value =
-          callFormal + "、いつもありがとうございます！水野かずなりです🍊\n\n" +
-          "4月に開催する麻雀大会『三麻オレンジ杯』のリーダーご招待状をお届けします✉️\n" +
-          "よろしければ、こちらのお手紙を開いてみてください✨\n" +
-          url;
-
-        dm2El.value =
-          callCasual + "お疲れさまです！かずなりです🍊\n" +
-          "4月の麻雀大会『三麻オレンジ杯』の特別ご招待状が届きました✉️✨\n" +
-          "ぜひこちらから開いてみてください🙌\n" +
-          url;
+          callCasual + "\n\n" +
+          "お疲れさまです、かずなりです。\n\n" +
+          "2027年4月に、三人麻雀のチーム戦「三麻オレンジ杯」を開催することになりました。\n" +
+          (name ? name + "さん" : "みなさま") + "に、ぜひチームリーダーとして参加していただけたら嬉しいです。\n\n" +
+          "▼招待状（詳細・エントリーはこちら）\n" +
+          url + "\n\n" +
+          "エントリー締切は2027年1月末です。\n" +
+          "ご検討いただけると嬉しいです。よろしくお願いします。";
       }
 
       nameEl.addEventListener("input", build);
